@@ -1698,10 +1698,19 @@
             <div><strong>Berkas Anda Sudah Valid!</strong><br /><span class="small">Silakan lanjutkan mengerjakan Tes Tulis &amp; Survei Karakter.</span></div>
             <button class="btn btn-navy btn-sm" onclick="startTestAndSurvey('${esc(d.no_pendaftaran || d.id_pendaftar)}','${esc(d.kode_akses)}')"><i class="bi bi-play-circle me-1"></i>Mulai Tes &amp; Survei</button>
           </div>` : ''}
-          ${d.test_status === 'SELESAI' ? `<div class="alert alert-info small mb-3">
-            <strong><i class="bi bi-check2-circle me-1"></i>Tes Tulis &amp; Survei Karakter Selesai</strong><br />
-            Dikerjakan pada: ${esc((d.test_result_summary && d.test_result_summary.waktu_selesai) || '-')}
-          </div>` : ''}
+          ${d.test_status === 'SELESAI' ? (() => {
+            const ts = d.test_result_summary || {};
+            const kBadge = ts.ringkasan_karakter === 'Baik' ? 'bg-success' : 'bg-warning text-dark';
+            return `<div class="alert alert-info small mb-3">
+              <div class="fw-bold mb-2"><i class="bi bi-check2-circle me-1"></i>Tes Tulis, Survei Karakter &amp; Minat Bakat Selesai</div>
+              <div class="row g-2">
+                <div class="col-md-4"><strong>Nilai Tes Tulis:</strong> ${esc(ts.skor_tes_tulis ?? '-')} (${esc(ts.jumlah_benar ?? 0)}/${esc(ts.total_soal_tes ?? 0)})</div>
+                <div class="col-md-4"><strong>Survei Karakter:</strong> <span class="badge ${kBadge}">${esc(ts.ringkasan_karakter || '-')}</span></div>
+                <div class="col-md-4"><strong>Rekomendasi Jurusan:</strong> <strong class="text-navy">${esc(ts.rekomendasi_jurusan || '-')}</strong></div>
+              </div>
+              <div class="text-muted mt-2">Dikerjakan pada: ${esc(ts.waktu_selesai || '-')}</div>
+            </div>`;
+          })() : ''}
           <h6 class="fw-bold text-navy mb-2">Status Dokumen Persyaratan</h6>
           <div class="table-responsive mb-4"><table class="table table-sm table-bordered align-middle mb-0 small"><thead class="table-light"><tr><th>Dokumen</th><th>Nama File</th><th>Status</th><th>Catatan Verifikator</th></tr></thead><tbody>${docRows || '<tr><td colspan="4" class="text-center text-muted">Belum ada dokumen diunggah.</td></tr>'}</tbody></table></div>
           <h6 class="fw-bold text-navy mb-3">Riwayat Status Pendaftaran</h6>
@@ -1760,10 +1769,9 @@
           <h6 class="fw-bold small mb-2">Hasil Tes Tulis, Survei Karakter &amp; Minat Bakat</h6>
           <table class="table table-sm table-bordered small mb-4">
             <tr><th width="32%">Status Pengerjaan</th><td>${esc(hasil_tes_survei.status_pengerjaan || 'SELESAI')}</td></tr>
-            <tr><th>Skor Tes Tulis</th><td>${esc(hasil_tes_survei.skor_tes_tulis ?? '-')} (${esc(hasil_tes_survei.jumlah_benar ?? 0)}/${esc(hasil_tes_survei.total_soal_tes ?? 0)})</td></tr>
-            <tr><th>Skor Survei Karakter</th><td>${esc(hasil_tes_survei.skor_survei_karakter ?? '-')}</td></tr>
-            <tr><th>Ringkasan Karakter</th><td>${esc(hasil_tes_survei.ringkasan_karakter || '-')}</td></tr>
-            ${hasil_tes_survei.minat_bakat_hasil ? `<tr><th>Rekomendasi Minat Bakat</th><td>${esc(hasil_tes_survei.minat_bakat_hasil)}</td></tr>` : ''}
+            <tr><th>Nilai Tes Tulis</th><td>${esc(hasil_tes_survei.skor_tes_tulis ?? '-')} (${esc(hasil_tes_survei.jumlah_benar ?? 0)}/${esc(hasil_tes_survei.total_soal_tes ?? 0)} benar)</td></tr>
+            <tr><th>Survei Karakter</th><td><strong>${esc(hasil_tes_survei.ringkasan_karakter || '-')}</strong></td></tr>
+            <tr><th>Rekomendasi Jurusan</th><td><strong>${esc(hasil_tes_survei.rekomendasi_jurusan || '-')}</strong></td></tr>
             <tr><th>Waktu Selesai</th><td>${esc(hasil_tes_survei.waktu_selesai || '-')}</td></tr>
           </table>` : '';
 
@@ -1979,6 +1987,7 @@
               <div class="col-md-3"><strong>Skor Tes Tulis:</strong> ${esc(hasil_tes_survei.skor_tes_tulis)} (${esc(hasil_tes_survei.jumlah_benar)}/${esc(hasil_tes_survei.total_soal_tes)})</div>
               <div class="col-md-3"><strong>Skor Survei:</strong> ${esc(hasil_tes_survei.skor_survei_karakter)}</div>
               <div class="col-md-3"><strong>Karakter:</strong> ${esc(hasil_tes_survei.ringkasan_karakter || '-')}</div>
+              <div class="col-12"><strong>Rekomendasi Jurusan:</strong> <span class="text-primary fw-bold">${esc(hasil_tes_survei.rekomendasi_jurusan || '-')}</span></div>
               <div class="col-12 text-muted">Selesai pada: ${esc(hasil_tes_survei.waktu_selesai || '-')}</div>
             </div>` : '<div class="small text-muted">Siswa belum mengerjakan Tes Tulis &amp; Survei Karakter.</div>'}
           </div>
@@ -2323,7 +2332,25 @@
           jawaban: jawaban
         });
         if (!res.ok) throw new Error(res.message);
-        showToast('success', 'Berhasil', res.message);
+        const h = res.data || {};
+        const karakterBadge = h.ringkasan_karakter === 'Baik'
+          ? '<span class="badge bg-success">Baik</span>'
+          : `<span class="badge bg-warning text-dark">${esc(h.ringkasan_karakter || 'Perlu Bimbingan')}</span>`;
+
+        await Swal.fire({
+          icon: 'success',
+          title: 'Tes & Survei Selesai!',
+          html: `
+            <div class="text-start small bg-light border rounded p-3 mt-2">
+              <div class="mb-2"><strong>Nilai Tes Tulis:</strong> <span class="text-navy fw-bold">${esc(h.skor_tes_tulis ?? '-')}</span> (${esc(h.jumlah_benar ?? 0)}/${esc(h.total_soal_tes ?? 0)} benar)</div>
+              <div class="mb-2"><strong>Survei Karakter:</strong> ${karakterBadge}</div>
+              <div><strong>Rekomendasi Jurusan:</strong> <span class="text-primary fw-bold">${esc(h.rekomendasi_jurusan || '-')}</span></div>
+            </div>
+          `,
+          confirmButtonColor: '#0B2E59',
+          confirmButtonText: 'Lihat Status Pendaftaran'
+        });
+
         showPublicView('status');
         fetchAndRenderStatus(TEST_STATE.no, TEST_STATE.code);
       } catch (err) {
