@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPMB SMK Nurul Huda Baros</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- SweetAlert2 & Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --royal: #1565C0;
+      --orange: #F77F00;
+      --orange-hover: #E07100;
+      --bg-soft: #F4F7FB;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    /* Utilities */
+    .bg-navy { background-color: var(--navy) !important; }
+    .text-navy { color: var(--navy) !important; }
+    .text-orange { color: var(--orange) !important; }
+    .btn-navy { background-color: var(--navy); color: #fff; border: none; }
+    .btn-navy:hover { background-color: #082242; color: #fff; }
+    .btn-orange { background-color: var(--orange); color: #fff; border: none; font-weight: 600; }
+    .btn-orange:hover { background-color: var(--orange-hover); color: #fff; }
+
+    .card-soft {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(11, 46, 89, 0.04);
+    }
+
+    .school-logo { object-fit: cover; border-radius: 50%; background: #fff; }
+
+    /* Public Navbar */
+    .public-navbar { background: var(--navy); box-shadow: 0 2px 12px rgba(11, 46, 89, 0.15); }
+    .public-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .public-navbar .nav-link:hover,
+    .public-navbar .nav-link.active { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: #fff;
+      border-bottom: 5px solid var(--orange);
+      padding: 3.5rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(247, 127, 0, 0.12);
+      top: -100px; right: -80px;
+      pointer-events: none;
+    }
+    .hero-logo {
+      width: 96px; height: 96px;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Tutorial Image Box */
+    .tutorial-img-box {
+      cursor: zoom-in;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+    .tutorial-img-box img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Stepper / Multi-Step Form */
+    .stepper {
+      display: flex; justify-content: space-between;
+      position: relative; margin-bottom: 1.75rem; gap: 0.25rem;
+    }
+    .stepper::before {
+      content: ''; position: absolute; top: 19px; left: 5%; right: 5%;
+      height: 3px; background: var(--border); z-index: 0;
+    }
+    .step-item { position: relative; z-index: 1; text-align: center; flex: 1; cursor: pointer; }
+    .step-circle {
+      width: 40px; height: 40px; margin: 0 auto 0.4rem;
+      border-radius: 50%; background: #fff; border: 3px solid var(--border);
+      color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+      font-weight: 700; transition: all 0.2s ease;
+    }
+    .step-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+    .step-item.active .step-circle {
+      background: var(--orange); border-color: var(--orange); color: #fff;
+      box-shadow: 0 0 0 4px rgba(247, 127, 0, 0.2);
+    }
+    .step-item.active .step-label { color: var(--navy); font-weight: 700; }
+    .step-item.done .step-circle { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    /* Document Upload Card */
+    .doc-card {
+      border: 1px dashed #CBD5E1; border-radius: 12px; padding: 1rem;
+      background: #F8FAFC; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .doc-card.uploaded { border-style: solid; border-color: #16A34A; background: #F0FDF4; }
+    .doc-card.invalid { border-style: solid; border-color: #DC2626; background: #FEF2F2; }
+    .doc-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.75rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 4px; bottom: 4px;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 1.1rem; }
+    .timeline-dot {
+      position: absolute; left: -1.75rem; top: 4px; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--navy); border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--royal);
+    }
+
+    /* Status Badges */
+    .badge-status { font-size: 0.75rem; font-weight: 600; padding: 0.4em 0.8em; border-radius: 999px; }
+    .st-draft { background: #E2E8F0; color: #334155; }
+    .st-waiting { background: #E0F2FE; color: #0369A1; }
+    .st-submitted { background: #DBEAFE; color: #1D4ED8; }
+    .st-verifying { background: #FEF9C3; color: #A16207; }
+    .st-revision { background: #FFEDD5; color: #C2410C; }
+    .st-verified { background: #DCFCE7; color: #15803D; }
+    .st-accepted { background: #15803D; color: #FFFFFF; }
+    .st-rejected { background: #FEE2E2; color: #B91C1C; }
+    .st-rereg { background: #CCFBF1; color: #0F766E; }
+
+    /* Admin Sidebar Layout */
+    .admin-wrapper { display: flex; min-height: 100vh; }
+    .admin-sidebar {
+      width: var(--sidebar-width); background: var(--navy); color: #fff;
+      flex-shrink: 0; display: flex; flex-direction: column;
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 1030;
+      transition: transform 0.25s ease;
+    }
+    .admin-sidebar .sidebar-brand {
+      padding: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .admin-sidebar .nav-item-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: rgba(255, 255, 255, 0.82); padding: 0.72rem 1.15rem;
+      display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem;
+      font-weight: 500; border-left: 3px solid transparent; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .admin-sidebar .nav-item-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .admin-sidebar .nav-item-btn.active {
+      background: rgba(247, 127, 0, 0.18); color: #fff;
+      border-left-color: var(--orange); font-weight: 600;
+    }
+    .admin-main { flex: 1; margin-left: var(--sidebar-width); min-width: 0; display: flex; flex-direction: column; }
+    .admin-topbar {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 1020;
+    }
+    .admin-content { padding: 1.5rem; flex: 1; }
+    .kpi-card { padding: 1.15rem 1.25rem; border-left: 4px solid var(--navy); }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; color: var(--navy); }
+
+    /* Loading Overlay */
+    #loadingOverlay {
+      position: fixed; inset: 0; background: rgba(11, 46, 89, 0.45);
+      backdrop-filter: blur(2px); display: none; align-items: center;
+      justify-content: center; z-index: 2000;
+    }
+    #loadingOverlay.show { display: flex; }
+
+    @media (max-width: 991.98px) {
+      .admin-sidebar { transform: translateX(-100%); }
+      .admin-sidebar.open { transform: translateX(0); }
+      .admin-main { margin-left: 0; }
+      .step-label { font-size: 0.62rem; }
+    }
+    @media (max-width: 575.98px) {
+      .hero-banner { padding: 2.25rem 0 2rem; }
+      .hero-logo { width: 76px; height: 76px; }
+      .step-circle { width: 32px; height: 32px; font-size: 0.8rem; }
+      .stepper::before { top: 15px; }
+      .step-label { font-size: 0.58rem; }
+      .admin-content { padding: 1rem; }
+    }
+    #sidebarBackdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 1025;
+    }
+    #sidebarBackdrop.show { display: block; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 1.5rem; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay">
+    <div class="bg-white rounded-4 p-4 shadow text-center" style="min-width: 220px;">
+      <div class="spinner-border text-primary mb-2" role="status"></div>
+      <div class="fw-semibold text-navy" id="loadingText">Memproses data...</div>
+    </div>
+  </div>
+
+  <!-- AREA PUBLIK -->
+  <div id="publicShell">
+    <nav class="navbar navbar-expand-lg navbar-dark public-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="javascript:void(0)" onclick="showPublicView('home')">
+          <img class="school-logo js-school-logo" src="" alt="Logo SMK Nurul Huda Baros" width="40" height="40" />
+          <div class="lh-sm">
+            <div class="fs-6">SPMB Online</div>
+            <div style="font-size: 0.7rem; opacity: 0.85;" class="js-school-name">SMK Nurul Huda Baros</div>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="publicNavMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mt-2 mt-lg-0">
+            <li class="nav-item"><a class="nav-link active" id="nav-home" onclick="showPublicView('home')"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" id="nav-form" onclick="startNewRegistration()"><i class="bi bi-pencil-square me-1"></i>Daftar Baru</a></li>
+            <li class="nav-item"><a class="nav-link" id="nav-status" onclick="showPublicView('status')"><i class="bi bi-search me-1"></i>Cek Status</a></li>
+            <li class="nav-item"><a class="nav-link" id="nav-psg" onclick="showPublicView('psg')"><i class="bi bi-card-checklist me-1"></i>Form PSG</a></li>
+            <li class="nav-item ms-lg-2">
+              <button class="btn btn-orange btn-sm px-3 rounded-pill" onclick="showPublicView('login')">
+                <i class="bi bi-shield-lock me-1"></i>Login Petugas
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- VIEW: BERANDA -->
+    <section id="view-home">
+      <header class="hero-banner">
+        <div class="container position-relative">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8 text-center text-lg-start">
+              <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mb-3">
+                <img class="school-logo hero-logo js-school-logo" src="" alt="Logo SMK Nurul Huda Baros" />
+                <div>
+                  <span id="heroStatusBadge" class="badge bg-success rounded-pill px-3 py-2 mb-2">Memuat status...</span>
+                  <h1 class="fw-extrabold mb-1" style="font-size: clamp(1.7rem, 3.5vw, 2.6rem);">Penerimaan Murid Baru</h1>
+                  <p class="mb-0 opacity-90 fs-5">
+                    <span class="js-school-name">SMK Nurul Huda Baros</span> &bull; TP <span class="js-tahun-ajaran">2027/2028</span>
+                  </p>
+                </div>
+              </div>
+              <p class="opacity-90 mb-4" style="max-width: 640px;">
+                Lakukan pendaftaran secara daring dengan mudah, aman, dan transparan. Siapkan berkas persyaratan
+                dalam format <strong>JPG, PNG, atau PDF</strong> sebelum mengisi formulir.
+              </p>
+              <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                <button class="btn btn-orange btn-lg px-4 rounded-pill shadow-sm" onclick="startNewRegistration()">
+                  <i class="bi bi-rocket-takeoff me-2"></i>Mulai Pendaftaran
+                </button>
+                <button class="btn btn-outline-light btn-lg px-4 rounded-pill" onclick="showPublicView('status')">
+                  <i class="bi bi-search me-2"></i>Cek Status Pendaftaran
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="bg-white text-dark rounded-4 p-4 shadow">
+                <h6 class="fw-bold text-navy mb-3"><i class="bi bi-calendar-event text-orange me-2"></i>Informasi Jadwal</h6>
+                <div class="small mb-2 d-flex justify-content-between border-bottom pb-2">
+                  <span class="text-muted">Pembukaan</span><strong id="infoTglBuka">-</strong>
+                </div>
+                <div class="small mb-2 d-flex justify-content-between border-bottom pb-2">
+                  <span class="text-muted">Penutupan</span><strong id="infoTglTutup">-</strong>
+                </div>
+                <div class="small mb-2 d-flex justify-content-between border-bottom pb-2">
+                  <span class="text-muted">Daftar Ulang</span><strong id="infoDaftarUlang" class="text-end">-</strong>
+                </div>
+                <div class="small d-flex justify-content-between">
+                  <span class="text-muted">Kontak Panitia</span><strong id="infoKontak">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="container py-5">
+        <!-- Pengumuman -->
+        <div class="mb-5">
+          <h4 class="fw-bold text-navy mb-3"><i class="bi bi-megaphone text-orange me-2"></i>Pengumuman Terbaru</h4>
+          <div class="row g-3" id="homeAnnouncementsGrid">
+            <div class="col-12 text-muted small">Belum ada pengumuman.</div>
+          </div>
+        </div>
+
+        <!-- Kuota Program Keahlian -->
+        <div class="mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+            <div>
+              <h4 class="fw-bold text-navy mb-1">Program Keahlian &amp; Sisa Kuota</h4>
+              <p class="text-muted small mb-0">Pilih kompetensi keahlian sesuai minat dan bakat Anda.</p>
+            </div>
+          </div>
+          <div class="row g-3" id="homeMajorsGrid">
+            <div class="col-12 text-center py-4 text-muted">Memuat data program keahlian...</div>
+          </div>
+        </div>
+
+        <!-- Panduan / Tutorial Gambar (tampil otomatis jika Admin mengunggah gambar tutorial) -->
+        <div class="mb-5 d-none" id="homeTutorialSection">
+          <div class="card-soft p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+              <h5 class="fw-bold text-navy mb-0"><i class="bi bi-image text-orange me-2"></i>Panduan Visual Cara Pendaftaran</h5>
+              <small class="text-muted"><i class="bi bi-zoom-in me-1"></i>Klik gambar untuk memperbesar</small>
+            </div>
+            <div class="tutorial-img-box" onclick="openTutorialZoom()">
+              <img id="homeTutorialImg" src="" alt="Panduan Cara Pendaftaran" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Alur & Persyaratan -->
+        <div class="row g-4 mb-5">
+          <div class="col-lg-7">
+            <div class="card-soft p-4 h-100">
+              <h5 class="fw-bold text-navy mb-3"><i class="bi bi-signpost-split text-orange me-2"></i>Alur Pendaftaran</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="d-flex gap-3">
+                    <span class="badge bg-navy rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:34px;height:34px;">1</span>
+                    <div>
+                      <div class="fw-semibold">Isi Formulir Online</div>
+                      <div class="small text-muted">Lengkapi data identitas siswa, asal sekolah, orang tua/wali, pilihan jurusan, dan data PSG.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex gap-3">
+                    <span class="badge bg-navy rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:34px;height:34px;">2</span>
+                    <div>
+                      <div class="fw-semibold">Upload Dokumen &amp; Ajukan</div>
+                      <div class="small text-muted">Unggah Foto, KK, Akta, KTP Ortu, Ijazah/SKL, dan Rapor, lalu Kunci &amp; Ajukan untuk mendapatkan No. Pendaftaran &amp; Kode Akses.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex gap-3">
+                    <span class="badge bg-navy rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:34px;height:34px;">3</span>
+                    <div>
+                      <div class="fw-semibold">Verifikasi Berkas</div>
+                      <div class="small text-muted">Panitia memeriksa data &amp; dokumen. Pantau melalui menu <strong>Cek Status</strong> (perbaiki jika ada catatan).</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex gap-3">
+                    <span class="badge bg-navy rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:34px;height:34px;">4</span>
+                    <div>
+                      <div class="fw-semibold">Tes &amp; Survei Karakter</div>
+                      <div class="small text-muted">Setelah berkas dinyatakan <strong>Valid</strong>, kerjakan Tes Tulis, Survei Karakter &amp; Minat Bakat lewat menu <strong>Cek Status</strong>.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="d-flex gap-3">
+                    <span class="badge bg-orange rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:34px;height:34px;">5</span>
+                    <div>
+                      <div class="fw-semibold">Pengumuman, Cetak Bukti &amp; Daftar Ulang</div>
+                      <div class="small text-muted">Pantau hasil penerimaan, cetak bukti pendaftaran PDF, dan lakukan daftar ulang sesuai jadwal melalui menu <strong>Cek Status</strong>.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card-soft p-4 h-100">
+              <h5 class="fw-bold text-navy mb-3"><i class="bi bi-file-earmark-check text-orange me-2"></i>Berkas Persyaratan</h5>
+              <ul class="list-group list-group-flush small" id="homeDocList"></ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- VIEW: FORMULIR PENDAFTARAN MULTI-STEP -->
+    <section id="view-form" class="d-none py-4">
+      <div class="container" style="max-width: 960px;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h4 class="fw-bold text-navy mb-0">Formulir Pendaftaran Murid Baru</h4>
+            <small class="text-muted">Simpan draft kapan saja agar data tidak hilang.</small>
+          </div>
+          <div id="draftBadgeBox" class="d-none">
+            <span class="badge bg-light text-navy border px-3 py-2">
+              ID: <strong id="lblDraftId">-</strong> &bull; Kode Akses: <strong id="lblKodeAkses" class="text-orange">-</strong>
+            </span>
+          </div>
+        </div>
+
+        <div id="revisionAlertBox" class="alert alert-warning d-none border-start border-4 border-warning">
+          <div class="fw-bold"><i class="bi bi-exclamation-triangle me-1"></i>Mode Perbaikan Data / Dokumen</div>
+          <div class="small" id="revisionAlertText">-</div>
+        </div>
+
+        <div class="card-soft p-3 p-md-4 mb-3">
+          <div class="stepper" id="formStepper">
+            <div class="step-item active" data-step="1" onclick="goToStep(1)"><div class="step-circle">1</div><div class="step-label">Identitas<br/>Siswa</div></div>
+            <div class="step-item" data-step="2" onclick="goToStep(2)"><div class="step-circle">2</div><div class="step-label">Asal<br/>Sekolah</div></div>
+            <div class="step-item" data-step="3" onclick="goToStep(3)"><div class="step-circle">3</div><div class="step-label">Orang Tua<br/>/ Wali</div></div>
+            <div class="step-item" data-step="4" onclick="goToStep(4)"><div class="step-circle">4</div><div class="step-label">Jurusan &amp;<br/>Tambahan</div></div>
+            <div class="step-item" data-step="5" onclick="goToStep(5)"><div class="step-circle">5</div><div class="step-label">Data<br/>PSG</div></div>
+            <div class="step-item" data-step="6" onclick="goToStep(6)"><div class="step-circle">6</div><div class="step-label">Dokumen &amp;<br/>Ajukan</div></div>
+          </div>
+
+          <form id="spmbForm" onsubmit="return false;">
+            <!-- STEP 1 -->
+            <div class="form-step" id="step-1">
+              <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">1. Identitas Calon Peserta Didik</h5>
+              <div class="bg-light border rounded-3 p-3 mb-3">
+                <label class="form-label fw-semibold text-navy mb-2">
+                  Apakah selain mendaftar di SMK Nurul Huda Baros, Anda juga mendaftar di sekolah lain? <span class="text-danger">*</span>
+                </label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="daftar_sekolah_lain" id="q_lain_tidak" value="Tidak" checked onchange="toggleSekolahLainInput()" />
+                    <label class="form-check-label" for="q_lain_tidak">Tidak</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="daftar_sekolah_lain" id="q_lain_ya" value="Ya" onchange="toggleSekolahLainInput()" />
+                    <label class="form-check-label" for="q_lain_ya">Ya</label>
+                  </div>
+                </div>
+                <div class="mt-2 d-none" id="wrapNamaSekolahLain">
+                  <label class="form-label small fw-semibold mb-1">Sebutkan nama sekolah lain yang didaftar:</label>
+                  <input type="text" class="form-control form-control-sm" id="f_nama_sekolah_lain" placeholder="Contoh: SMKN 1 Baros / SMA ..." />
+                </div>
+              </div>
+
+              <div class="bg-light border rounded-3 p-3 mb-3">
+                <label class="form-label fw-semibold text-navy mb-2">
+                  Apakah Kartu Keluarga siswa berdomisili di Provinsi Banten? <span class="text-danger">*</span>
+                </label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="kk_banten" id="q_kk_banten_ya" value="Ya" checked />
+                    <label class="form-check-label" for="q_kk_banten_ya">Ya</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="kk_banten" id="q_kk_banten_tidak" value="Tidak" />
+                    <label class="form-check-label" for="q_kk_banten_tidak">Tidak</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_lengkap" placeholder="Sesuai Akta / Ijazah" required /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">NIK (16 Digit) <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nik" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">NISN (10 Digit) <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nisn" maxlength="10" inputmode="numeric" placeholder="00xxxxxxxx" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Jenis Kelamin <span class="text-danger">*</span></label><select class="form-select" id="f_jenis_kelamin"><option value="">-- Pilih --</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Tempat Lahir <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_tempat_lahir" placeholder="Contoh: Serang" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Tanggal Lahir <span class="text-danger">*</span></label><input type="date" class="form-control" id="f_tanggal_lahir" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Agama <span class="text-danger">*</span></label><select class="form-select" id="f_agama"><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Hindu">Hindu</option><option value="Buddha">Buddha</option><option value="Konghucu">Konghucu</option></select></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">No. HP / WhatsApp <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_no_hp" inputmode="tel" placeholder="08xxxxxxxxxx" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Email (Opsional)</label><input type="email" class="form-control" id="f_email" placeholder="nama@email.com" /></div>
+                <div class="col-md-8"><label class="form-label fw-semibold">Alamat Lengkap (Kp./Jl.) <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_alamat_lengkap" placeholder="Contoh: Kp. Baros Pasar No. 12" /></div>
+                <div class="col-md-2"><label class="form-label fw-semibold">RT/RW</label><input type="text" class="form-control" id="f_rt_rw" placeholder="001/002" /></div>
+                <div class="col-md-2"><label class="form-label fw-semibold">Kode Pos</label><input type="text" class="form-control" id="f_kode_pos" maxlength="5" inputmode="numeric" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Desa / Kelurahan</label><input type="text" class="form-control" id="f_desa_kelurahan" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Kecamatan</label><input type="text" class="form-control" id="f_kecamatan" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Kabupaten / Kota</label><input type="text" class="form-control" id="f_kabupaten_kota" value="Serang" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Provinsi</label><input type="text" class="form-control" id="f_provinsi" value="Banten" /></div>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-step d-none" id="step-2">
+              <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">2. Data Asal Sekolah</h5>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama SMP / MTs <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_sekolah" placeholder="Contoh: SMPN 1 Baros" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">NPSN (8 Digit)</label><input type="text" class="form-control" id="f_npsn" maxlength="8" inputmode="numeric" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Status Sekolah</label><select class="form-select" id="f_status_sekolah"><option value="Negeri">Negeri</option><option value="Swasta">Swasta</option></select></div>
+                <div class="col-md-12"><label class="form-label fw-semibold">Alamat Sekolah Asal</label><input type="text" class="form-control" id="f_alamat_sekolah" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Tahun Lulus</label><input type="number" class="form-control" id="f_tahun_lulus" value="2027" min="2020" max="2030" /></div>
+                <div class="col-md-8"><label class="form-label fw-semibold">Nomor Ijazah / SKL (Jika tersedia)</label><input type="text" class="form-control" id="f_no_ijazah_skl" placeholder="Kosongkan jika belum terbit" /></div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form-step d-none" id="step-3">
+              <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">3. Data Orang Tua / Wali</h5>
+              <h6 class="fw-bold text-orange mb-2">Data Ayah</h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama Ayah <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_ayah" /></div>
+                <div class="col-md-6"><label class="form-label fw-semibold">NIK Ayah</label><input type="text" class="form-control" id="f_nik_ayah" maxlength="16" inputmode="numeric" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Pekerjaan Ayah</label><input type="text" class="form-control" id="f_pekerjaan_ayah" placeholder="Wiraswasta / Buruh / PNS..." /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Pendidikan Terakhir Ayah</label><select class="form-select" id="f_pendidikan_ayah"><option value="">-- Pilih --</option><option>SD / Sederajat</option><option>SMP / Sederajat</option><option>SMA / SMK / Sederajat</option><option>D1 - D3</option><option>S1 / D4</option><option>S2 / S3</option></select></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">No. HP Ayah</label><input type="text" class="form-control" id="f_no_hp_ayah" inputmode="tel" /></div>
+              </div>
+              <h6 class="fw-bold text-orange mb-2">Data Ibu</h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama Ibu <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_ibu" /></div>
+                <div class="col-md-6"><label class="form-label fw-semibold">NIK Ibu</label><input type="text" class="form-control" id="f_nik_ibu" maxlength="16" inputmode="numeric" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Pekerjaan Ibu</label><input type="text" class="form-control" id="f_pekerjaan_ibu" placeholder="Ibu Rumah Tangga / ..." /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Pendidikan Terakhir Ibu</label><select class="form-select" id="f_pendidikan_ibu"><option value="">-- Pilih --</option><option>SD / Sederajat</option><option>SMP / Sederajat</option><option>SMA / SMK / Sederajat</option><option>D1 - D3</option><option>S1 / D4</option><option>S2 / S3</option></select></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">No. HP Ibu</label><input type="text" class="form-control" id="f_no_hp_ibu" inputmode="tel" /></div>
+              </div>
+              <h6 class="fw-bold text-orange mb-2">Data Wali &amp; Penghasilan</h6>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama Wali (Jika Ada)</label><input type="text" class="form-control" id="f_nama_wali" /></div>
+                <div class="col-md-6"><label class="form-label fw-semibold">Rentang Penghasilan Orang Tua</label><select class="form-select" id="f_penghasilan_ortu"><option value="">-- Pilih Rentang --</option><option>&lt; Rp1.000.000</option><option>Rp1.000.000 - Rp3.000.000</option><option>Rp3.000.000 - Rp5.000.000</option><option>&gt; Rp5.000.000</option></select></div>
+                <div class="col-12"><label class="form-label fw-semibold">Alamat Orang Tua / Wali</label><input type="text" class="form-control" id="f_alamat_ortu_wali" placeholder="Samakan dengan alamat siswa jika tinggal bersama" /></div>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="form-step d-none" id="step-4">
+              <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">4. Pilihan Program Keahlian &amp; Data Tambahan</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6"><label class="form-label fw-semibold">Pilihan Program Keahlian 1 (Utama) <span class="text-danger">*</span></label><select class="form-select" id="f_pilihan_1"></select></div>
+                <div class="col-md-6" id="wrapPilihan2"><label class="form-label fw-semibold">Pilihan Program Keahlian 2 (Cadangan)</label><select class="form-select" id="f_pilihan_2"></select></div>
+              </div>
+              <h6 class="fw-bold text-orange mb-2">Data Tambahan</h6>
+              <div class="row g-3">
+                <div class="col-md-4"><label class="form-label fw-semibold">Tinggal Bersama</label><select class="form-select" id="f_tinggal_bersama"><option>Orang Tua</option><option>Wali</option><option>Asrama / Pesantren</option><option>Lainnya</option></select></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Jarak Rumah ke Sekolah (KM)</label><input type="number" step="0.1" min="0" class="form-control" id="f_jarak_sekolah_km" placeholder="Contoh: 2.5" /></div>
+                <div class="col-md-4"><label class="form-label fw-semibold">Transportasi</label><select class="form-select" id="f_transportasi"><option>Jalan Kaki</option><option>Sepeda Motor</option><option>Angkutan Umum / Angkot</option><option>Diantar Orang Tua</option><option>Lainnya</option></select></div>
+                <div class="col-md-6"><label class="form-label fw-semibold">Prestasi Akademik / Non-akademik (Opsional)</label><input type="text" class="form-control" id="f_prestasi" placeholder="Misal: Juara 1 Futsal Tingkat Kecamatan" /></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Riwayat Bantuan Sosial</label><select class="form-select" id="f_riwayat_bansos"><option value="Tidak Ada">Tidak Ada</option><option value="KIP">KIP (Kartu Indonesia Pintar)</option><option value="PKH">PKH</option><option value="KKS">KKS</option></select></div>
+                <div class="col-md-3"><label class="form-label fw-semibold">Kebutuhan Khusus</label><input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" /></div>
+              </div>
+            </div>
+
+            <!-- STEP 5: DATA PSG -->
+            <div class="form-step d-none" id="step-5">
+              <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">5. Data Program Sekolah Gratis (PSG) Provinsi Banten</h5>
+              <p class="small text-muted mb-3">
+                Data berikut digunakan untuk pendataan Program Sekolah Gratis (PSG) Provinsi Banten. NIK Siswa dan NISN akan otomatis terisi dari langkah sebelumnya jika masih kosong—pastikan seluruh angka sesuai KK/Akta.
+              </p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">NIK Siswa (16 Digit) <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="f_psg_nik_siswa" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Nomor ID Kartu Keluarga (16 Digit) <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="f_psg_nik_ortu_wali" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">No. Akta Kelahiran <span class="text-muted fw-normal">(Opsional)</span></label>
+                  <input type="text" class="form-control" id="f_psg_no_akta_kelahiran" placeholder="Kosongkan jika belum ada" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">NISN (10 Digit) <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="f_psg_nisn" maxlength="10" inputmode="numeric" placeholder="00xxxxxxxx" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">NPWP Ayah/Ibu <span class="text-muted fw-normal">(Opsional)</span></label>
+                  <input type="text" class="form-control" id="f_psg_npwp" placeholder="Kosongkan jika tidak memiliki NPWP Ayah/Ibu" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 6 -->
+            <div class="form-step d-none" id="step-6">
+              <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h5 class="fw-bold text-navy mb-0">6. Upload Dokumen Persyaratan &amp; Pengajuan</h5>
+                <span class="small text-muted">Format: <strong id="lblAllowedExts">JPG, PNG, PDF</strong> &bull; Maks <strong id="lblMaxMb">2 MB</strong></span>
+              </div>
+              <div class="alert alert-info small mb-3" id="uploadHintAlert">
+                <i class="bi bi-info-circle me-1"></i>
+                Sistem otomatis menyimpan draft sebelum mengunggah berkas agar dokumen terhubung aman ke akun pendaftaran Anda.
+              </div>
+              <div class="row g-3 mb-4" id="docUploadGrid"></div>
+              <div class="bg-light border rounded-4 p-3">
+                <h6 class="fw-bold text-navy mb-2">Indikator Kesiapan Pengajuan</h6>
+                <div class="d-flex flex-wrap gap-2" id="readinessBadges"><span class="badge bg-secondary">Menunggu pemeriksaan...</span></div>
+                <div class="small text-danger mt-2" id="readinessMissingText"></div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary px-4" id="btnPrevStep" onclick="changeStep(-1)"><i class="bi bi-arrow-left me-1"></i>Sebelumnya</button>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-primary px-3" onclick="handleSaveDraft(true)"><i class="bi bi-save me-1"></i>Simpan Draft</button>
+                <button type="button" class="btn btn-navy px-4" id="btnNextStep" onclick="changeStep(1)">Lanjut<i class="bi bi-arrow-right ms-1"></i></button>
+                <button type="button" class="btn btn-orange px-4 d-none" id="btnSubmitFinal" onclick="handleSubmitFinal()"><i class="bi bi-send-check me-1"></i>Kunci &amp; Ajukan Pendaftaran</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CEK STATUS MANDIRI -->
+    <section id="view-status" class="d-none py-5">
+      <div class="container" style="max-width: 900px;">
+        <div class="card-soft p-4 mb-4">
+          <h4 class="fw-bold text-navy mb-1"><i class="bi bi-search text-orange me-2"></i>Cek Status Pendaftaran</h4>
+          <p class="text-muted small mb-3">Masukkan Nomor Pendaftaran (contoh: <code>SMKNH27-XXXX</code> atau ID Draft) dan Kode Akses Pribadi Anda.</p>
+          <form onsubmit="handleCheckStatus(event)" class="row g-2 align-items-end">
+            <div class="col-md-5"><label class="form-label fw-semibold small">Nomor Pendaftaran / ID Draft</label><input type="text" class="form-control text-uppercase" id="chk_no" placeholder="SMKNH27-XXXX" required /></div>
+            <div class="col-md-4"><label class="form-label fw-semibold small">Kode Akses Pribadi</label><input type="text" class="form-control text-uppercase" id="chk_code" placeholder="6 karakter" required /></div>
+            <div class="col-md-3 d-grid"><button type="submit" class="btn btn-navy"><i class="bi bi-search me-1"></i>Periksa Status</button></div>
+          </form>
+        </div>
+        <div id="statusResultBox" class="d-none"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: TES TULIS & SURVEI KARAKTER -->
+    <section id="view-tes-survei" class="d-none py-4">
+      <div class="container" style="max-width: 900px;">
+        <div class="card-soft p-3 p-md-4 mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <span class="badge bg-navy mb-1">Tahap Lanjutan</span>
+              <h5 class="fw-bold text-navy mb-0">Tes Tulis &amp; Survei Karakter</h5>
+              <div class="small text-muted" id="tesPesertaInfo">-</div>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">Sisa Waktu</div>
+              <div class="fs-5 fw-bold text-danger" id="tesTimerDisplay">--:--</div>
+            </div>
+          </div>
+          <div class="progress mt-3" style="height: 8px;">
+            <div class="progress-bar bg-success" id="tesProgressBar" style="width: 0%;"></div>
+          </div>
+          <div class="small text-muted mt-1" id="tesProgressText">0 dari 0 soal terjawab</div>
+        </div>
+
+        <form id="tesSurveiForm" onsubmit="handleSubmitTestAndSurvey(event)">
+          <div class="card-soft p-3 p-md-4 mb-3" id="wrapTesTulis">
+            <h6 class="fw-bold text-navy border-bottom pb-2 mb-3">
+              <i class="bi bi-pencil-square text-orange me-2"></i>Bagian A: Tes Tulis
+            </h6>
+            <div id="tesTulisContainer"></div>
+          </div>
+
+          <div class="card-soft p-3 p-md-4 mb-3" id="wrapSurveiKarakter">
+            <h6 class="fw-bold text-navy border-bottom pb-2 mb-3">
+              <i class="bi bi-person-check text-orange me-2"></i>Bagian B: Survei Karakter
+            </h6>
+            <p class="small text-muted mb-3">Pilih pernyataan yang paling sesuai dengan diri Anda.</p>
+            <div id="surveiKarakterContainer"></div>
+          </div>
+
+          <div class="card-soft p-3 p-md-4 mb-3 d-none" id="wrapMinatBakat">
+            <h6 class="fw-bold text-navy border-bottom pb-2 mb-3">
+              <i class="bi bi-compass text-orange me-2"></i>Bagian C: Tes Minat Bakat
+            </h6>
+            <p class="small text-muted mb-3">Pilih pernyataan yang paling menggambarkan minat dan kebiasaan Anda.</p>
+            <div id="minatBakatContainer"></div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <button type="button" class="btn btn-outline-secondary" onclick="showPublicView('status')">
+              <i class="bi bi-arrow-left me-1"></i>Kembali ke Cek Status
+            </button>
+            <button type="submit" class="btn btn-success px-4">
+              <i class="bi bi-send-check me-1"></i>Kirim Jawaban Tes &amp; Survei
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: FORM KHUSUS PSG PROVINSI BANTEN -->
+    <section id="view-psg" class="d-none py-5">
+      <div class="container" style="max-width: 720px;">
+        <div class="card-soft p-4 p-md-5">
+          <div class="border-bottom pb-3 mb-4">
+            <span class="badge bg-navy mb-2">Form Khusus</span>
+            <h4 class="fw-bold text-navy mb-1">
+              <i class="bi bi-card-checklist text-orange me-2"></i>Data Program Sekolah Gratis (PSG) Provinsi Banten
+            </h4>
+            <p class="text-muted small mb-0">
+              Formulir ini terpisah dari formulir pendaftaran utama. Pastikan seluruh angka NIK, Nomor ID Kartu Keluarga, dan NISN sesuai KK/Akta.
+            </p>
+          </div>
+
+          <form id="psgForm" onsubmit="handleSubmitPsg(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">NIK Siswa (16 Digit) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="psg_nik_siswa" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nomor ID Kartu Keluarga (16 Digit) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="psg_nik_ortu_wali" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">No. Akta Kelahiran <span class="text-muted fw-normal">(Opsional)</span></label>
+                <input type="text" class="form-control" id="psg_no_akta_kelahiran" placeholder="Kosongkan jika belum ada" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">NISN (10 Digit) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="psg_nisn" maxlength="10" inputmode="numeric" placeholder="00xxxxxxxx" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">NPWP Ayah/Ibu <span class="text-muted fw-normal">(Opsional)</span></label>
+                <input type="text" class="form-control" id="psg_npwp" placeholder="Kosongkan jika tidak memiliki NPWP Ayah/Ibu" />
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary" onclick="showPublicView('home')">
+                <i class="bi bi-arrow-left me-1"></i>Kembali
+              </button>
+              <button type="submit" class="btn btn-orange px-4">
+                <i class="bi bi-send-check me-1"></i>Simpan Data PSG
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: LOGIN PETUGAS -->
+    <section id="view-login" class="d-none py-5">
+      <div class="container">
+        <div class="card-soft p-4 p-md-5 mx-auto" style="max-width: 440px;">
+          <div class="text-center mb-4">
+            <img class="school-logo js-school-logo mb-3 shadow-sm" src="" alt="Logo SMK" width="80" height="80" />
+            <h4 class="fw-bold text-navy mb-1">Login Panel Petugas</h4>
+            <p class="text-muted small mb-0">Admin, Panitia Verifikator &amp; Kepala Sekolah</p>
+          </div>
+          <form onsubmit="handleLogin(event)">
+            <div class="mb-3"><label class="form-label fw-semibold">Username</label><div class="input-group"><span class="input-group-text"><i class="bi bi-person"></i></span><input type="text" class="form-control" id="login_username" required placeholder="Masukkan username" /></div></div>
+            <div class="mb-4"><label class="form-label fw-semibold">Password</label><div class="input-group"><span class="input-group-text"><i class="bi bi-key"></i></span><input type="password" class="form-control" id="login_password" required placeholder="Masukkan password" /></div></div>
+            <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk ke Sistem</button>
+          </form>
+          <div class="text-center mt-3"><a href="javascript:void(0)" class="small text-muted text-decoration-none" onclick="showPublicView('home')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white border-top py-4 mt-5">
+      <div class="container text-center small text-muted">
+        &copy; 2027 <strong class="text-navy js-school-name">SMK Nurul Huda Baros</strong> &bull; Sistem Informasi Penerimaan Murid Baru (SPMB).
+      </div>
+    </footer>
+  </div>
+
+  <!-- AREA PANEL PETUGAS -->
+  <div id="adminShell" class="d-none">
+    <div id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+    <div class="admin-wrapper">
+      <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+          <img class="school-logo js-school-logo" src="" alt="Logo" width="44" height="44" />
+          <div class="lh-sm overflow-hidden"><div class="fw-bold text-truncate">SPMB Panel</div><small class="opacity-75 text-truncate d-block js-school-name">SMK Nurul Huda</small></div>
+        </div>
+        <nav class="flex-grow-1 py-2 overflow-auto">
+          <button class="nav-item-btn active" data-panel="dashboard" onclick="showAdminPanel('dashboard')"><i class="bi bi-speedometer2"></i>Dashboard Statistik</button>
+          <button class="nav-item-btn" data-panel="applicants" onclick="showAdminPanel('applicants')"><i class="bi bi-people"></i>Verifikasi &amp; Pendaftar</button>
+          <button class="nav-item-btn role-admin-kepsek" data-panel="reports" onclick="showAdminPanel('reports')"><i class="bi bi-file-earmark-spreadsheet"></i>Laporan &amp; Ekspor</button>
+          <button class="nav-item-btn role-admin-only" data-panel="settings" onclick="showAdminPanel('settings')"><i class="bi bi-sliders"></i>Kuota, Jadwal &amp; Info</button>
+          <button class="nav-item-btn role-admin-only" data-panel="users" onclick="showAdminPanel('users')"><i class="bi bi-person-gear"></i>Manajemen Petugas</button>
+          <button class="nav-item-btn role-admin-kepsek" data-panel="logs" onclick="showAdminPanel('logs')"><i class="bi bi-journal-text"></i>Log Aktivitas</button>
+        </nav>
+        <div class="p-3 border-top border-secondary border-opacity-25">
+          <div class="small fw-semibold text-truncate" id="sidebarUserName">-</div>
+          <span class="badge bg-warning text-dark mt-1" id="sidebarUserRole">-</span>
+          <button class="btn btn-outline-light btn-sm w-100 mt-3" onclick="handleLogout()"><i class="bi bi-box-arrow-left me-1"></i>Logout</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm d-lg-none" onclick="toggleSidebar(true)"><i class="bi bi-list fs-5"></i></button>
+            <h5 class="fw-bold text-navy mb-0" id="adminPageTitle">Dashboard Statistik</h5>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="refreshCurrentAdminPanel()"><i class="bi bi-arrow-clockwise me-1"></i>Muat Ulang</button>
+        </header>
+
+        <div class="admin-content">
+          <!-- DASHBOARD -->
+          <div id="panel-dashboard" class="admin-panel">
+            <div class="card-soft p-3 mb-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Program Keahlian</label><select class="form-select form-select-sm" id="dashFilterJurusan" onchange="loadDashboard()"><option value="">Semua Jurusan</option></select></div>
+                <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Status Pendaftaran</label><select class="form-select form-select-sm" id="dashFilterStatus" onchange="loadDashboard()"><option value="">Semua Status</option><option>Draft</option><option>Sudah Diajukan</option><option>Sedang Diverifikasi</option><option>Perlu Perbaikan</option><option>Diverifikasi / Valid</option><option>Dinyatakan Diterima</option><option>Tidak Diterima</option><option>Daftar Ulang Selesai</option></select></div>
+                <div class="col-md-2"><label class="form-label small fw-semibold mb-1">Dari Tanggal</label><input type="date" class="form-control form-control-sm" id="dashFilterMulai" onchange="loadDashboard()" /></div>
+                <div class="col-md-2"><label class="form-label small fw-semibold mb-1">Sampai Tanggal</label><input type="date" class="form-control form-control-sm" id="dashFilterSelesai" onchange="loadDashboard()" /></div>
+                <div class="col-md-2 d-grid"><button class="btn btn-sm btn-outline-secondary" onclick="resetDashFilters()">Reset Filter</button></div>
+              </div>
+            </div>
+            <div class="row g-3 mb-4" id="dashboardKpiRow"></div>
+            <div class="row g-3">
+              <div class="col-lg-8"><div class="card-soft p-3 h-100"><h6 class="fw-bold text-navy mb-3">Pendaftar vs Kuota per Program Keahlian</h6><div style="height: 280px;"><canvas id="chartJurusan"></canvas></div></div></div>
+              <div class="col-lg-4"><div class="card-soft p-3 h-100"><h6 class="fw-bold text-navy mb-3">Distribusi Jenis Kelamin</h6><div style="height: 280px;"><canvas id="chartGender"></canvas></div></div></div>
+              <div class="col-lg-6"><div class="card-soft p-3"><h6 class="fw-bold text-navy mb-3">Top Asal Sekolah (SMP/MTs)</h6><div style="height: 240px;"><canvas id="chartSekolah"></canvas></div></div></div>
+              <div class="col-lg-6"><div class="card-soft p-3"><h6 class="fw-bold text-navy mb-3">Distribusi Kecamatan</h6><div style="height: 240px;"><canvas id="chartKecamatan"></canvas></div></div></div>
+            </div>
+          </div>
+
+          <!-- APPLICANTS -->
+          <div id="panel-applicants" class="admin-panel d-none">
+            <div class="card-soft p-3 mb-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-4"><label class="form-label small fw-semibold mb-1">Pencarian Cepat</label><input type="text" class="form-control form-control-sm" id="appSearch" placeholder="Nama / No. Daftar / NISN / Sekolah..." onkeyup="debounceLoadApplicants()" /></div>
+                <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Status</label><select class="form-select form-select-sm" id="appFilterStatus" onchange="loadApplicants()"><option value="">Semua Status</option><option>Draft</option><option>Sudah Diajukan</option><option>Sedang Diverifikasi</option><option>Perlu Perbaikan</option><option>Diverifikasi / Valid</option><option>Dinyatakan Diterima</option><option>Tidak Diterima</option><option>Daftar Ulang Selesai</option></select></div>
+                <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Jurusan</label><select class="form-select form-select-sm" id="appFilterJurusan" onchange="loadApplicants()"><option value="">Semua Jurusan</option></select></div>
+                <div class="col-md-2 d-grid"><button class="btn btn-sm btn-navy" onclick="loadApplicants()"><i class="bi bi-funnel me-1"></i>Filter</button></div>
+              </div>
+            </div>
+            <div class="card-soft overflow-hidden">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                  <thead class="bg-navy text-white">
+                    <tr><th>No. Pendaftaran</th><th>Tanggal</th><th>Nama Siswa</th><th>NISN</th><th>Asal Sekolah</th><th>Jurusan</th><th>Data</th><th>Dokumen</th><th>Status</th><th>Verifikator</th><th class="text-end">Aksi</th></tr>
+                  </thead>
+                  <tbody id="applicantsTableBody"><tr><td colspan="11" class="text-center py-4 text-muted">Memuat data...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPORTS -->
+          <div id="panel-reports" class="admin-panel d-none">
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-4"><div class="card-soft p-4 h-100 d-flex flex-column justify-content-between"><div><h6 class="fw-bold text-navy"><i class="bi bi-file-earmark-excel text-success me-2"></i>Seluruh Pendaftar</h6><p class="small text-muted">Ekspor seluruh data pendaftar beserta kelengkapan dan status verifikasi dalam format CSV (Excel).</p></div><button class="btn btn-success btn-sm w-100" onclick="downloadReport('SEMUA')">Download CSV</button></div></div>
+              <div class="col-md-6 col-lg-4"><div class="card-soft p-4 h-100 d-flex flex-column justify-content-between"><div><h6 class="fw-bold text-navy"><i class="bi bi-check-circle text-primary me-2"></i>Siswa Diterima &amp; Daftar Ulang</h6><p class="small text-muted">Rekap khusus calon siswa dengan status Dinyatakan Diterima atau Daftar Ulang Selesai.</p></div><button class="btn btn-primary btn-sm w-100" onclick="downloadReport('DITERIMA')">Download CSV</button></div></div>
+              <div class="col-md-6 col-lg-4"><div class="card-soft p-4 h-100 d-flex flex-column justify-content-between"><div><h6 class="fw-bold text-navy"><i class="bi bi-exclamation-circle text-warning me-2"></i>Dokumen Belum Lengkap</h6><p class="small text-muted">Daftar pendaftar yang belum menyelesaikan unggahan dokumen persyaratan wajib.</p></div><button class="btn btn-warning btn-sm w-100" onclick="downloadReport('DOKUMEN_BELUM_LENGKAP')">Download CSV</button></div></div>
+              <div class="col-md-6 col-lg-4"><div class="card-soft p-4 h-100 d-flex flex-column justify-content-between"><div><h6 class="fw-bold text-navy"><i class="bi bi-arrow-repeat text-orange me-2"></i>Perlu Perbaikan</h6><p class="small text-muted">Daftar pendaftar yang sedang menunggu perbaikan data atau upload ulang berkas.</p></div><button class="btn btn-orange btn-sm w-100" onclick="downloadReport('PERLU_PERBAIKAN')">Download CSV</button></div></div>
+            </div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div id="panel-settings" class="admin-panel d-none">
+            <ul class="nav nav-tabs mb-3" role="tablist">
+              <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSettingsGeneral">Jadwal &amp; Umum</button></li>
+              <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSettingsMajors">Kuota Jurusan</button></li>
+              <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSettingsAnn">Pengumuman</button></li>
+              <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabSettingsQuestions" onclick="loadAdminQuestions()">Bank Soal &amp; Survei</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tabSettingsGeneral">
+                <div class="card-soft p-4 mb-3">
+                  <h6 class="fw-bold text-navy mb-2"><i class="bi bi-image text-orange me-2"></i>Gambar Panduan / Tutorial Pendaftaran</h6>
+                  <p class="small text-muted mb-3">Unggah gambar infografis cara pendaftaran (JPG/PNG/WEBP, maks 5 MB). Gambar tersimpan aman di subfolder <code>_ASSETS</code> Google Drive dan tampil otomatis di halaman Beranda.</p>
+                  <div class="row g-3 align-items-center">
+                    <div class="col-md-7">
+                      <div class="input-group input-group-sm">
+                        <input type="file" class="form-control" id="tutorialFileInput" accept=".jpg,.jpeg,.png,.webp" />
+                        <button class="btn btn-orange" type="button" onclick="handleUploadTutorialImage()">
+                          <i class="bi bi-upload me-1"></i>Unggah Gambar
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-5 text-md-end">
+                      <span class="small text-muted" id="adminTutorialStatus">Memuat status gambar...</span>
+                    </div>
+                    <div class="col-12 d-none" id="adminTutorialPreviewWrap">
+                      <img id="adminTutorialPreviewImg" src="" alt="Preview Tutorial" class="img-fluid rounded border" style="max-height: 220px;" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-soft p-4">
+                  <div class="row g-3" id="settingsFormGrid"></div>
+                  <div class="mt-3 text-end">
+                    <button class="btn btn-navy px-4" onclick="handleSaveSettings()"><i class="bi bi-save me-1"></i>Simpan Pengaturan</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="tabSettingsMajors">
+                <div class="card-soft p-3 mb-3">
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                      <thead><tr><th>Kode</th><th>Nama Program Keahlian</th><th>Kuota</th><th>Terisi</th><th>Status</th><th>Aksi</th></tr></thead>
+                      <tbody id="settingsMajorsBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="tabSettingsAnn">
+                <div class="card-soft p-4 mb-3">
+                  <h6 class="fw-bold text-navy mb-3">Tambah / Edit Pengumuman</h6>
+                  <input type="hidden" id="ann_id" />
+                  <div class="row g-2">
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm" id="ann_judul" placeholder="Judul pengumuman" /></div>
+                    <div class="col-md-3"><select class="form-select form-select-sm" id="ann_kategori"><option value="INFO">INFO</option><option value="JADWAL">JADWAL</option><option value="HASIL">HASIL</option><option value="DAFTAR_ULANG">DAFTAR_ULANG</option></select></div>
+                    <div class="col-md-3 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" id="ann_publish" checked /><label class="form-check-label small" for="ann_publish">Tampilkan di Publik</label></div></div>
+                    <div class="col-12"><textarea class="form-control form-control-sm" id="ann_isi" rows="2" placeholder="Isi pengumuman..."></textarea></div>
+                    <div class="col-12 text-end"><button class="btn btn-sm btn-outline-secondary me-1" onclick="clearAnnForm()">Batal</button><button class="btn btn-sm btn-navy" onclick="handleSaveAnnouncement()">Simpan Pengumuman</button></div>
+                  </div>
+                </div>
+                <div class="card-soft p-3"><div id="settingsAnnList"></div></div>
+              </div>
+
+              <div class="tab-pane fade" id="tabSettingsQuestions">
+                <div class="card-soft p-4 mb-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h6 class="fw-bold text-navy mb-0"><i class="bi bi-file-earmark-arrow-up text-orange me-2"></i>Import Massal Soal (CSV)</h6>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="downloadQuestionCsvTemplate()">
+                      <i class="bi bi-download me-1"></i>Download Template CSV
+                    </button>
+                  </div>
+                  <p class="small text-muted mb-2">
+                    Unggah file CSV dengan pemisah koma (<code>,</code>) atau titik koma (<code>;</code>). Kolom wajib: <code>jenis,kategori,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci_jawaban,bobot</code>.
+                  </p>
+                  <div class="input-group input-group-sm">
+                    <input type="file" class="form-control" id="questionCsvInput" accept=".csv" />
+                    <button class="btn btn-orange" type="button" onclick="handleImportQuestionCsv()">
+                      <i class="bi bi-upload me-1"></i>Import Soal
+                    </button>
+                  </div>
+                </div>
+
+                <div class="card-soft p-4 mb-3">
+                  <h6 class="fw-bold text-navy mb-3"><i class="bi bi-plus-circle text-orange me-2"></i>Tambah / Edit Soal</h6>
+                  <input type="hidden" id="soal_id" />
+                  <div class="row g-2">
+                    <div class="col-md-3">
+                      <label class="form-label small fw-semibold mb-1">Jenis</label>
+                      <select class="form-select form-select-sm" id="soal_jenis">
+                        <option value="TES_TULIS">Tes Tulis</option>
+                        <option value="SURVEI_KARAKTER">Survei Karakter</option>
+                        <option value="MINAT_BAKAT">Tes Minat Bakat</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label small fw-semibold mb-1">Kategori</label>
+                      <input type="text" class="form-control form-control-sm" id="soal_kategori" placeholder="Misal: Matematika / Disiplin / DKV" />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label small fw-semibold mb-1">Kunci</label>
+                      <select class="form-select form-select-sm" id="soal_kunci">
+                        <option value="">-</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label small fw-semibold mb-1">Bobot</label>
+                      <input type="number" class="form-control form-control-sm" id="soal_bobot" value="1" min="0" step="1" />
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="soal_aktif" checked />
+                        <label class="form-check-label small" for="soal_aktif">Aktif</label>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small fw-semibold mb-1">Pertanyaan / Pernyataan</label>
+                      <textarea class="form-control form-control-sm" id="soal_pertanyaan" rows="2" placeholder="Tulis pertanyaan atau pernyataan survei..."></textarea>
+                    </div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm" id="soal_opsi_a" placeholder="Opsi A" /></div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm" id="soal_opsi_b" placeholder="Opsi B" /></div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm" id="soal_opsi_c" placeholder="Opsi C" /></div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm" id="soal_opsi_d" placeholder="Opsi D" /></div>
+                    <div class="col-12 text-end mt-2">
+                      <button type="button" class="btn btn-sm btn-outline-secondary me-1" onclick="clearQuestionForm()">Batal</button>
+                      <button type="button" class="btn btn-sm btn-navy" onclick="handleSaveQuestion()">
+                        <i class="bi bi-save me-1"></i>Simpan Soal
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-soft overflow-hidden">
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 small">
+                      <thead class="bg-navy text-white">
+                        <tr>
+                          <th>ID</th>
+                          <th>Jenis</th>
+                          <th>Kategori</th>
+                          <th>Pertanyaan</th>
+                          <th>Kunci</th>
+                          <th>Status</th>
+                          <th class="text-end">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="adminQuestionsBody">
+                        <tr><td colspan="7" class="text-center py-4 text-muted">Klik tab ini untuk memuat soal.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USERS -->
+          <div id="panel-users" class="admin-panel d-none">
+            <div class="d-flex justify-content-end mb-3"><button class="btn btn-navy btn-sm" onclick="openUserModal()"><i class="bi bi-person-plus me-1"></i>Tambah Petugas</button></div>
+            <div class="card-soft overflow-hidden">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                  <thead class="bg-navy text-white"><tr><th>Username</th><th>Nama Lengkap</th><th>Role</th><th>Email</th><th>Status</th><th>Login Terakhir</th><th class="text-end">Aksi</th></tr></thead>
+                  <tbody id="usersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOGS -->
+          <div id="panel-logs" class="admin-panel d-none">
+            <div class="card-soft overflow-hidden">
+              <div class="table-responsive">
+                <table class="table table-sm table-striped align-middle mb-0 small">
+                  <thead class="bg-navy text-white"><tr><th>Waktu</th><th>Aktor</th><th>Role</th><th>Aksi</th><th>Target</th><th>Detail</th></tr></thead>
+                  <tbody id="logsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VERIFIKASI -->
+  <div class="modal fade" id="verifyModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white">
+          <div><h5 class="modal-title fw-bold mb-0">Pemeriksaan Berkas Pendaftar</h5><small class="opacity-75" id="vmSubtitle">-</small></div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="verifyModalBody"></div>
+        <div class="modal-footer bg-light justify-content-between">
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="printReceiptFromAdmin()"><i class="bi bi-printer me-1"></i>Cetak Bukti PDF</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW DOKUMEN -->
+  <div class="modal fade" id="docPreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold" id="previewDocTitle">Pratinjau Dokumen</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body text-center bg-light" id="previewDocBody" style="min-height: 360px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: USER -->
+  <div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white"><h6 class="modal-title fw-bold" id="userModalTitle">Akun Petugas</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="usr_id" />
+          <div class="mb-2"><label class="form-label small fw-semibold">Username</label><input type="text" class="form-control form-control-sm" id="usr_username" /></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Nama Lengkap</label><input type="text" class="form-control form-control-sm" id="usr_nama" /></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Role</label><select class="form-select form-select-sm" id="usr_role"><option value="VERIFIKATOR">VERIFIKATOR</option><option value="ADMIN">ADMIN</option><option value="KEPSEK">KEPSEK</option></select></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Email</label><input type="email" class="form-control form-control-sm" id="usr_email" /></div>
+          <div class="mb-2"><label class="form-label small fw-semibold">Password (Min 6 karakter, kosongkan jika tidak diubah)</label><input type="password" class="form-control form-control-sm" id="usr_password" /></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="usr_aktif" checked /><label class="form-check-label small" for="usr_aktif">Akun Aktif</label></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button class="btn btn-navy btn-sm" onclick="handleSaveUser()">Simpan Akun</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA CETAK BUKTI PENDAFTARAN -->
+  <div id="printArea" class="d-none"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="58" fill="#0B2E59" stroke="#FFFFFF" stroke-width="4"/>
+        <path d="M12 72 A52 52 0 0 0 108 72 L100 92 A52 52 0 0 1 20 92 Z" fill="#F77F00"/>
+        <polygon points="60,22 78,42 78,70 60,82 42,70 42,42" fill="#1565C0" stroke="#FFD166" stroke-width="3"/>
+        <text x="60" y="57" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SMK</text>
+        <text x="60" y="72" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#FFD166" text-anchor="middle">NH</text>
+        <text x="60" y="96" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#0B2E59" text-anchor="middle">BAROS</text>
+      </svg>`
+    );
+
+    const STATE = {
+      publicData: null,
+      tutorialSrc: '',
+      currentStep: 1,
+      draft: { id_pendaftar: '', no_pendaftaran: '', kode_akses: '', status_pendaftaran: 'Draft', dokumen: {} },
+      lastSavedSnapshot: '',
+      isSubmitting: false,
+      session: { token: sessionStorage.getItem('spmb_token') || '', user: null },
+      activeAdminPanel: 'dashboard',
+      activeDetailId: '',
+      charts: {},
+      searchTimer: null
+    };
+
+    // Tempel Web App URL dari Apps Script (Deploy -> Manage deployments)
+    const GAS_API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec';
+
+    async function callGas(fnName, ...args) {
+      if (!GAS_API_URL || GAS_API_URL.includes('GANTI_DENGAN_DEPLOYMENT_ID_ANDA')) {
+        throw new Error('URL API Apps Script belum diatur di variabel GAS_API_URL.');
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 35000);
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: {
+            // Wajib text/plain agar browser tidak memicu CORS preflight
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({ fn: fnName, args: args }),
+          signal: controller.signal
+        });
+
+        if (!res.ok) {
+          throw new Error('Server merespons status HTTP ' + res.status);
+        }
+
+        const data = await res.json();
+        return data;
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          throw new Error('Koneksi ke server terlalu lama (timeout). Silakan coba lagi atau periksa menu Cek Status.');
+        }
+        throw err || new Error('Gagal terhubung ke server.');
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function mockGasCall(fnName, args) {
+      const demoMajors = [
+        { kode_jurusan: 'AKL', nama_jurusan: 'Akuntansi dan Keuangan Lembaga', kuota_total: 72, terisi: 48, sisa: 24, status_kuota: 'TERSEDIA', status_aktif: true, keterangan: 'Program keahlian keuangan & akuntansi' },
+        { kode_jurusan: 'MPLB', nama_jurusan: 'Manajemen Perkantoran dan Layanan Bisnis', kuota_total: 72, terisi: 60, sisa: 12, status_kuota: 'HAMPIR_PENUH', status_aktif: true, keterangan: 'Program keahlian administrasi & bisnis' },
+        { kode_jurusan: 'DKV', nama_jurusan: 'Desain Komunikasi Visual', kuota_total: 72, terisi: 72, sisa: 0, status_kuota: 'PENUH', status_aktif: true, keterangan: 'Program keahlian desain grafis & multimedia' },
+        { kode_jurusan: 'TITL', nama_jurusan: 'Teknik Instalasi Tenaga Listrik', kuota_total: 72, terisi: 35, sisa: 37, status_kuota: 'TERSEDIA', status_aktif: true, keterangan: 'Program keahlian kelistrikan industri' },
+        { kode_jurusan: 'BRDC', nama_jurusan: 'Broadcasting / Produksi Siaran Program Televisi', kuota_total: 36, terisi: 20, sisa: 16, status_kuota: 'TERSEDIA', status_aktif: true, keterangan: 'Program keahlian penyiaran & produksi TV' }
+      ];
+      const demoSettings = {
+        NAMA_SEKOLAH: 'SMK Nurul Huda Baros', ALAMAT_SEKOLAH: 'Jl. Raya Baros, Kabupaten Serang, Banten',
+        TAHUN_PELAJARAN: '2027/2028', PREFIX_NO_DAFTAR: 'SMKNH27', TGL_BUKA_PPDB: '2027-01-01',
+        TGL_TUTUP_PPDB: '2027-07-15', STATUS_PPDB: 'BUKA', IZINKAN_PILIHAN_2: true, MAX_UKURAN_FILE_MB: 2,
+        EKSTENSI_DIIZINKAN: 'jpg,jpeg,png,pdf', JADWAL_DAFTAR_ULANG: '18–22 Juli 2027',
+        KONTAK_PANITIA: '0812-0000-0000', LOGO_URL: '', TUTORIAL_IMAGE_URL: '', HAS_TUTORIAL_IMAGE: false
+      };
+      const demoDocs = [
+        { kode: 'FOTO', label: 'Foto Calon Siswa', wajib: true },
+        { kode: 'KK', label: 'Kartu Keluarga (KK)', wajib: true },
+        { kode: 'AKTA', label: 'Akta Kelahiran', wajib: true },
+        { kode: 'KTP_ORTU', label: 'KTP Orang Tua / Wali', wajib: true },
+        { kode: 'IJAZAH_SKL', label: 'Ijazah SMP/MTs atau SKL', wajib: true },
+        { kode: 'RAPOR', label: 'Rapor Semester Terakhir', wajib: true },
+        { kode: 'KIP_BANSOS', label: 'Kartu Bantuan Sosial / KIP', wajib: false },
+        { kode: 'SERTIFIKAT_PRESTASI', label: 'Sertifikat Prestasi', wajib: false }
+      ];
+      const demoApplicants = [
+        { id_pendaftar: 'PND-DEMO01', no_pendaftaran: 'SMKNH27-K8M4', tanggal_daftar: '2026-12-26', nama_lengkap: 'Ahmad Fauzi', nisn: '0098765432', asal_sekolah: 'SMPN 1 Baros', pilihan_jurusan: 'DKV / AKL', kelengkapan_data: 'Lengkap', kelengkapan_dokumen: 'Lengkap', status_pendaftaran: 'Sudah Diajukan', nama_verifikator: '-' },
+        { id_pendaftar: 'PND-DEMO02', no_pendaftaran: 'SMKNH27-R2P9', tanggal_daftar: '2026-12-25', nama_lengkap: 'Siti Aisyah', nisn: '0098765433', asal_sekolah: 'MTs Al-Khairiyah Baros', pilihan_jurusan: 'AKL / MPLB', kelengkapan_data: 'Lengkap', kelengkapan_dokumen: 'Lengkap', status_pendaftaran: 'Diverifikasi / Valid', nama_verifikator: 'Administrator SPMB' }
+      ];
+      switch (fnName) {
+        case 'getPublicBootstrap':
+          return { ok: true, data: { settings: demoSettings, dokumenConfig: demoDocs, majors: demoMajors, announcements: [{ id_pengumuman: 'PGM-DEMO', judul: 'Mode Preview Aktif — Selamat Datang di SPMB SMK Nurul Huda Baros', isi: 'Tampilan ini berjalan dalam mode simulasi karena dibuka di luar Google Apps Script.', kategori: 'INFO', created_at: '2026-12-26' }] } };
+        case 'getTutorialImage': return { ok: true, data: { data_uri: '', url: '' } };
+        case 'uploadTutorialImage': return { ok: true, data: { file_id: 'DEMO-TUTORIAL', data_uri: (args[1] && args[1].base64_data) || '' }, message: 'Gambar tutorial simulasi berhasil diunggah.' };
+        case 'validateSession': return { ok: false, message: 'Belum login' };
+        case 'loginUser': return { ok: true, data: { token: 'DEMO-TOKEN', user: { id_user: 'USR-DEMO', username: args[0] || 'admin', nama_lengkap: 'Admin Demo (Preview)', role: 'ADMIN', email: 'admin@smknurulhudabaros.sch.id' } } };
+        case 'logoutUser': return { ok: true };
+        case 'saveDraftRegistration': return { ok: true, data: { id_pendaftar: 'PND-DEMO99', no_pendaftaran: '', kode_akses: 'DEMO27', readiness: { dataComplete: true, docsComplete: false, missingFields: [], missingDocs: ['FOTO', 'KK', 'AKTA', 'KTP_ORTU', 'IJAZAH_SKL', 'RAPOR'] } }, message: 'Draft simulasi berhasil disimpan.' };
+        case 'uploadDocument': return { ok: true, data: { id_dokumen: 'DOK-' + Date.now(), jenis_dokumen: args[0].jenis_dokumen, nama_file_asli: args[0].file_name, ukuran_kb: 120, status_verifikasi: 'Belum Diperiksa', uploaded_at: '2026-12-26 11:40:00', readiness: { dataComplete: true, docsComplete: true, missingFields: [], missingDocs: [] } }, message: 'Simulasi upload berhasil.' };
+        case 'submitFinalRegistration': return { ok: true, data: { id_pendaftar: 'PND-DEMO99', no_pendaftaran: 'SMKNH27-DEMO', kode_akses: 'DEMO27', nama_lengkap: 'Calon Siswa Demo', status_pendaftaran: 'Sudah Diajukan' }, message: 'Pengajuan simulasi berhasil.' };
+        case 'checkRegistrationStatus': return { ok: true, data: { id_pendaftar: 'PND-DEMO01', no_pendaftaran: args[0] || 'SMKNH27-K8M4', kode_akses: args[1] || 'DEMO27', nama_lengkap: 'Ahmad Fauzi (Demo)', nisn: '0098765432', asal_sekolah: 'SMPN 1 Baros', pilihan_jurusan: [{ urutan: 1, kode_jurusan: 'DKV', nama_jurusan: 'Desain Komunikasi Visual' }], status_pendaftaran: 'Sudah Diajukan', catatan_verifikator: '', can_edit: false, can_take_test: false, test_status: '', dokumen: [{ label: 'Foto Calon Siswa', nama_file_asli: 'foto.jpg', ukuran_kb: 180, status_verifikasi: 'Valid', catatan_dokumen: '' }], riwayat_status: [{ status_baru: 'Sudah Diajukan', waktu_ubah: '2026-12-26 09:00:00', catatan: 'Formulir diajukan', nama_pengubah: 'Ahmad Fauzi' }] } };
+        case 'getDashboardStats': return { ok: true, data: { kpi: { total: 235, hari_ini: 14, menunggu_verifikasi: 42, diverifikasi: 168, perlu_perbaikan: 15, diterima: 110, belum_daftar_ulang: 35 }, by_gender: { L: 132, P: 103 }, by_kecamatan: [{ label: 'Baros', jumlah: 95 }, { label: 'Petir', jumlah: 48 }, { label: 'Cadasari', jumlah: 41 }, { label: 'Tunjung Teja', jumlah: 31 }], by_sekolah: [{ label: 'SMPN 1 Baros', jumlah: 62 }, { label: 'MTs Al-Khairiyah', jumlah: 44 }, { label: 'SMPN 2 Baros', jumlah: 38 }], by_jurusan: demoMajors.map((m) => ({ kode_jurusan: m.kode_jurusan, nama_jurusan: m.nama_jurusan, kuota_total: m.kuota_total, jumlah_pendaftar: m.terisi })) } };
+        case 'getApplicantsList': return { ok: true, data: demoApplicants };
+        case 'getApplicantDetail': return { ok: true, data: { pendaftar: { id_pendaftar: 'PND-DEMO01', no_pendaftaran: 'SMKNH27-K8M4', nama_lengkap: 'Ahmad Fauzi', nik: '3604010101090001', nisn: '0098765432', tempat_lahir: 'Serang', tanggal_lahir: '2009-01-01', no_hp: '081234567890', status_pendaftaran: 'Sudah Diajukan', catatan_verifikator: '' }, ortu: { nama_ayah: 'Budi Santoso', nama_ibu: 'Aminah' }, sekolah: { nama_sekolah: 'SMPN 1 Baros' }, pilihan: [{ urutan: 1, kode_jurusan: 'DKV', nama_jurusan: 'Desain Komunikasi Visual' }], dokumen: [{ id_dokumen: 'DOK-1', label: 'Foto Calon Siswa', nama_file_asli: 'foto.jpg', ukuran_kb: 180, status_verifikasi: 'Belum Diperiksa', catatan_dokumen: '' }], hasil_tes_survei: null } };
+        case 'getAdminSettings': return { ok: true, data: { settings: Object.keys(demoSettings).map((k) => ({ kunci: k, nilai: String(demoSettings[k]), deskripsi: 'Pengaturan ' + k })), majors: demoMajors, announcements: [] } };
+        case 'getUsersList': return { ok: true, data: [{ id_user: 'USR-1', username: 'admin', nama_lengkap: 'Administrator SPMB', role: 'ADMIN', email: 'admin@smknurulhudabaros.sch.id', status_aktif: true, last_login: '2026-12-26 10:00:00' }] };
+        case 'getActivityLogs': return { ok: true, data: [{ waktu: '2026-12-26 11:00:00', aktor_id: 'USR-1', aktor_role: 'ADMIN', aksi: 'LOGIN_OK', target_id: 'USR-1', detail: 'Simulasi login preview' }] };
+        case 'exportReportCsv': return { ok: true, data: { filename: 'Laporan_SPMB_DEMO.csv', csv: 'No;Nama;NISN\r\nSMKNH27-K8M4;Ahmad Fauzi;="0098765432"', total_rows: 1 } };
+        case 'savePsgData': return { ok: true, data: args[0] || {}, message: 'Data PSG simulasi berhasil disimpan.' };
+        default: return { ok: true, data: {}, message: 'Aksi simulasi berhasil.' };
+      }
+    }
+
+    function showToast(icon, title, text = '') { Swal.fire({ icon, title, text, confirmButtonColor: '#0B2E59' }); }
+    function setLoading(show, text = 'Memproses data...') {
+      const overlay = document.getElementById('loadingOverlay');
+      const label = document.getElementById('loadingText');
+      if (label) label.textContent = text;
+      if (overlay) overlay.classList.toggle('show', Boolean(show));
+    }
+
+    function applyBrandBranding(settings = {}) {
+      const schoolName = settings.NAMA_SEKOLAH || 'SMK Nurul Huda Baros';
+      const tahun = settings.TAHUN_PELAJARAN || '2027/2028';
+      const logoUrl = (settings.LOGO_URL && String(settings.LOGO_URL).startsWith('http')) ? settings.LOGO_URL : DEFAULT_LOGO_SVG;
+      document.querySelectorAll('.js-school-logo').forEach((img) => { img.src = logoUrl; img.onerror = function () { this.onerror = null; this.src = DEFAULT_LOGO_SVG; }; });
+      document.querySelectorAll('.js-school-name').forEach((el) => { el.textContent = schoolName; });
+      document.querySelectorAll('.js-tahun-ajaran').forEach((el) => { el.textContent = tahun; });
+    }
+
+    function renderStatusBadge(status) {
+      const map = { 'Draft': 'st-draft', 'Menunggu Pengajuan': 'st-waiting', 'Sudah Diajukan': 'st-submitted', 'Sedang Diverifikasi': 'st-verifying', 'Perlu Perbaikan': 'st-revision', 'Diverifikasi / Valid': 'st-verified', 'Dinyatakan Diterima': 'st-accepted', 'Tidak Diterima': 'st-rejected', 'Daftar Ulang Selesai': 'st-rereg' };
+      return `<span class="badge-status ${map[status] || 'st-draft'}">${esc(status || '-')}</span>`;
+    }
+
+    function esc(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', async () => {
+      applyBrandBranding({});
+      await loadPublicBootstrap();
+      if (STATE.session.token) {
+        try {
+          const res = await callGas('validateSession', STATE.session.token);
+          if (res && res.ok) { STATE.session.user = res.data; enterAdminShell(); }
+          else { sessionStorage.removeItem('spmb_token'); STATE.session.token = ''; }
+        } catch (e) { sessionStorage.removeItem('spmb_token'); }
+      }
+    });
+
+    async function loadPublicBootstrap() {
+      try {
+        const res = await callGas('getPublicBootstrap');
+        if (!res.ok) throw new Error(res.message);
+        STATE.publicData = res.data;
+        renderPublicHome();
+        populateMajorSelects();
+        renderDocUploadCards();
+        await loadTutorialImageDisplay();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('heroStatusBadge').textContent = 'Gagal memuat konfigurasi';
+      }
+    }
+
+    async function loadTutorialImageDisplay() {
+      const settings = (STATE.publicData && STATE.publicData.settings) || {};
+      const section = document.getElementById('homeTutorialSection');
+      const img = document.getElementById('homeTutorialImg');
+      const adminStatus = document.getElementById('adminTutorialStatus');
+      const adminWrap = document.getElementById('adminTutorialPreviewWrap');
+      const adminImg = document.getElementById('adminTutorialPreviewImg');
+
+      let src = '';
+      if (settings.HAS_TUTORIAL_IMAGE) {
+        try {
+          const res = await callGas('getTutorialImage');
+          if (res && res.ok && res.data) src = res.data.data_uri || res.data.url || '';
+        } catch (e) {}
+      } else if (settings.TUTORIAL_IMAGE_URL) {
+        src = settings.TUTORIAL_IMAGE_URL;
+      }
+
+      STATE.tutorialSrc = src;
+      if (src) {
+        img.src = src;
+        section.classList.remove('d-none');
+        if (adminStatus) adminStatus.textContent = 'Gambar tutorial aktif';
+        if (adminImg && adminWrap) { adminImg.src = src; adminWrap.classList.remove('d-none'); }
+      } else {
+        section.classList.add('d-none');
+        if (adminStatus) adminStatus.textContent = 'Belum ada gambar tutorial';
+        if (adminWrap) adminWrap.classList.add('d-none');
+      }
+    }
+
+    function openTutorialZoom() {
+      if (!STATE.tutorialSrc) return;
+      document.getElementById('previewDocTitle').textContent = 'Panduan Cara Pendaftaran';
+      document.getElementById('previewDocBody').innerHTML = `<img src="${STATE.tutorialSrc}" class="img-fluid rounded shadow-sm" alt="Panduan Pendaftaran" />`;
+      new bootstrap.Modal(document.getElementById('docPreviewModal')).show();
+    }
+
+    function renderPublicHome() {
+      const { settings, majors, dokumenConfig, announcements } = STATE.publicData;
+      applyBrandBranding(settings);
+
+      const badge = document.getElementById('heroStatusBadge');
+      badge.className = settings.STATUS_PPDB === 'BUKA' ? 'badge bg-success rounded-pill px-3 py-2 mb-2' : 'badge bg-danger rounded-pill px-3 py-2 mb-2';
+      badge.textContent = settings.STATUS_PPDB === 'BUKA' ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP';
+
+      document.getElementById('infoTglBuka').textContent = settings.TGL_BUKA_PPDB || '-';
+      document.getElementById('infoTglTutup').textContent = settings.TGL_TUTUP_PPDB || '-';
+      document.getElementById('infoDaftarUlang').textContent = settings.JADWAL_DAFTAR_ULANG || '-';
+      document.getElementById('infoKontak').textContent = settings.KONTAK_PANITIA || '-';
+      document.getElementById('lblAllowedExts').textContent = String(settings.EKSTENSI_DIIZINKAN || 'jpg,png,pdf').toUpperCase();
+      document.getElementById('lblMaxMb').textContent = `${settings.MAX_UKURAN_FILE_MB || 2} MB`;
+
+      const grid = document.getElementById('homeMajorsGrid');
+      grid.innerHTML = !majors.length
+        ? '<div class="col-12 text-muted small">Belum ada program keahlian aktif.</div>'
+        : majors.map((m) => {
+            const pct = m.kuota_total > 0 ? Math.min(100, Math.round((m.terisi / m.kuota_total) * 100)) : 0;
+            const barColor = m.status_kuota === 'PENUH' ? 'bg-danger' : (m.status_kuota === 'HAMPIR_PENUH' ? 'bg-warning' : 'bg-primary');
+            const statusLabel = m.status_kuota === 'PENUH' ? '<span class="badge bg-danger">Penuh</span>'
+              : (m.status_kuota === 'HAMPIR_PENUH' ? '<span class="badge bg-warning text-dark">Hampir Penuh</span>' : '<span class="badge bg-success">Tersedia</span>');
+            return `<div class="col-md-6 col-lg-4"><div class="card-soft p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2"><span class="badge bg-navy">${esc(m.kode_jurusan)}</span>${statusLabel}</div>
+              <h6 class="fw-bold text-navy mb-1">${esc(m.nama_jurusan)}</h6>
+              <p class="small text-muted mb-2">${esc(m.keterangan || '')}</p>
+              <div class="progress mb-1" style="height: 8px;"><div class="progress-bar ${barColor}" style="width: ${pct}%"></div></div>
+              <div class="d-flex justify-content-between small text-muted"><span>Terisi: <strong>${m.terisi}</strong></span><span>Sisa: <strong>${m.sisa}</strong> / ${m.kuota_total}</span></div>
+            </div></div>`;
+          }).join('');
+
+      document.getElementById('homeDocList').innerHTML = dokumenConfig.map((d) => `
+        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+          <span><i class="bi bi-file-earmark-text text-navy me-2"></i>${esc(d.label)}</span>
+          <span class="badge ${d.wajib ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary'} rounded-pill">${d.wajib ? 'Wajib' : 'Opsional'}</span>
+        </li>`).join('');
+
+      const annGrid = document.getElementById('homeAnnouncementsGrid');
+      annGrid.innerHTML = !announcements.length
+        ? '<div class="col-12 text-muted small">Belum ada pengumuman aktif.</div>'
+        : announcements.map((a) => `
+            <div class="col-md-6"><div class="card-soft p-3 h-100 border-start border-4 border-warning">
+              <div class="d-flex justify-content-between align-items-center mb-1"><span class="badge bg-navy">${esc(a.kategori)}</span><small class="text-muted">${esc(String(a.created_at).slice(0, 10))}</small></div>
+              <h6 class="fw-bold text-navy mb-1">${esc(a.judul)}</h6>
+              <p class="small text-muted mb-0">${esc(a.isi)}</p>
+            </div></div>`).join('');
+    }
+
+    function populateMajorSelects() {
+      const { settings, majors } = STATE.publicData;
+      const opts = '<option value="">-- Pilih Program Keahlian --</option>' + majors.map((m) => `<option value="${esc(m.kode_jurusan)}">${esc(m.kode_jurusan)} - ${esc(m.nama_jurusan)} (Sisa: ${m.sisa})</option>`).join('');
+      document.getElementById('f_pilihan_1').innerHTML = opts;
+      document.getElementById('f_pilihan_2').innerHTML = opts;
+      document.getElementById('wrapPilihan2').classList.toggle('d-none', !settings.IZINKAN_PILIHAN_2);
+
+      const filterOpts = '<option value="">Semua Jurusan</option>' + majors.map((m) => `<option value="${esc(m.kode_jurusan)}">${esc(m.kode_jurusan)} - ${esc(m.nama_jurusan)}</option>`).join('');
+      document.getElementById('dashFilterJurusan').innerHTML = filterOpts;
+      document.getElementById('appFilterJurusan').innerHTML = filterOpts;
+    }
+
+    function showPublicView(viewName) {
+      document.getElementById('publicShell').classList.remove('d-none');
+      document.getElementById('adminShell').classList.add('d-none');
+      ['home', 'form', 'status', 'tes-survei', 'psg', 'login'].forEach((v) => {
+        document.getElementById('view-' + v).classList.toggle('d-none', v !== viewName);
+        const nav = document.getElementById('nav-' + v);
+        if (nav) nav.classList.toggle('active', v === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startNewRegistration() {
+      if (STATE.publicData && STATE.publicData.settings.STATUS_PPDB !== 'BUKA') {
+        showToast('warning', 'Pendaftaran Ditutup', 'Pendaftaran murid baru saat ini sedang tidak dibuka.');
+        return;
+      }
+      resetFormState();
+      showPublicView('form');
+    }
+
+    function resetFormState() {
+      document.getElementById('spmbForm').reset();
+      document.getElementById('f_kabupaten_kota').value = 'Serang';
+      document.getElementById('f_provinsi').value = 'Banten';
+      document.getElementById('f_tahun_lulus').value = '2027';
+      document.getElementById('f_kebutuhan_khusus').value = 'Tidak Ada';
+      document.getElementById('q_lain_tidak').checked = true;
+      document.getElementById('q_kk_banten_ya').checked = true;
+      toggleSekolahLainInput();
+      STATE.draft = { id_pendaftar: '', no_pendaftaran: '', kode_akses: '', status_pendaftaran: 'Draft', dokumen: {} };
+      STATE.lastSavedSnapshot = '';
+      STATE.isSubmitting = false;
+      document.getElementById('draftBadgeBox').classList.add('d-none');
+      document.getElementById('revisionAlertBox').classList.add('d-none');
+      renderDocUploadCards();
+      updateReadinessUI(null);
+      goToStep(1);
+    }
+
+    function goToStep(step) {
+      STATE.currentStep = Math.max(1, Math.min(6, step));
+      if (STATE.currentStep === 5) {
+        const psgNik = document.getElementById('f_psg_nik_siswa');
+        const psgNisn = document.getElementById('f_psg_nisn');
+        if (psgNik && !psgNik.value.trim()) psgNik.value = document.getElementById('f_nik').value.trim();
+        if (psgNisn && !psgNisn.value.trim()) psgNisn.value = document.getElementById('f_nisn').value.trim();
+      }
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('step-' + i).classList.toggle('d-none', i !== STATE.currentStep);
+        const item = document.querySelector(`.step-item[data-step="${i}"]`);
+        if (item) { item.classList.toggle('active', i === STATE.currentStep); item.classList.toggle('done', i < STATE.currentStep); }
+      }
+      document.getElementById('btnPrevStep').disabled = STATE.currentStep === 1;
+      document.getElementById('btnNextStep').classList.toggle('d-none', STATE.currentStep === 6);
+      document.getElementById('btnSubmitFinal').classList.toggle('d-none', STATE.currentStep !== 6);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      const next = STATE.currentStep + delta;
+      if (delta > 0 && STATE.currentStep === 1) {
+        const nama = document.getElementById('f_nama_lengkap').value.trim();
+        const nik = document.getElementById('f_nik').value.replace(/\D/g, '');
+        const nisn = document.getElementById('f_nisn').value.replace(/\D/g, '');
+        if (!nama) { showToast('warning', 'Nama Wajib Diisi', 'Silakan isi nama lengkap calon siswa.'); return; }
+        if (nik && nik.length !== 16) { showToast('warning', 'Format NIK Salah', 'NIK harus terdiri dari tepat 16 digit angka.'); return; }
+        if (nisn && nisn.length !== 10) { showToast('warning', 'Format NISN Salah', 'NISN harus terdiri dari tepat 10 digit angka.'); return; }
+      }
+      if (delta > 0 && STATE.currentStep === 5) {
+        const psgNikSiswa = document.getElementById('f_psg_nik_siswa').value.replace(/\D/g, '');
+        const psgNikOrtu = document.getElementById('f_psg_nik_ortu_wali').value.replace(/\D/g, '');
+        const psgNisn = document.getElementById('f_psg_nisn').value.replace(/\D/g, '');
+        if (psgNikSiswa.length !== 16) { showToast('warning', 'Format NIK Siswa (PSG) Salah', 'NIK Siswa harus terdiri dari tepat 16 digit angka.'); return; }
+        if (psgNikOrtu.length !== 16) { showToast('warning', 'Format Nomor ID KK (PSG) Salah', 'Nomor ID Kartu Keluarga harus terdiri dari tepat 16 digit angka.'); return; }
+        if (psgNisn.length !== 10) { showToast('warning', 'Format NISN (PSG) Salah', 'NISN harus terdiri dari tepat 10 digit angka.'); return; }
+      }
+      goToStep(next);
+    }
+
+    function toggleSekolahLainInput() {
+      const isYa = document.getElementById('q_lain_ya').checked;
+      document.getElementById('wrapNamaSekolahLain').classList.toggle('d-none', !isYa);
+      if (!isYa) document.getElementById('f_nama_sekolah_lain').value = '';
+    }
+
+    function collectFormPayload() {
+      return {
+        id_pendaftar: STATE.draft.id_pendaftar || '',
+        kode_akses: STATE.draft.kode_akses || '',
+        siswa: {
+          daftar_sekolah_lain: document.getElementById('q_lain_ya').checked ? 'Ya' : 'Tidak',
+          nama_sekolah_lain: document.getElementById('f_nama_sekolah_lain').value.trim(),
+          kk_banten: document.getElementById('q_kk_banten_ya').checked ? 'Ya' : 'Tidak',
+          nama_lengkap: document.getElementById('f_nama_lengkap').value.trim(),
+          nik: document.getElementById('f_nik').value.trim(),
+          nisn: document.getElementById('f_nisn').value.trim(),
+          jenis_kelamin: document.getElementById('f_jenis_kelamin').value,
+          tempat_lahir: document.getElementById('f_tempat_lahir').value.trim(),
+          tanggal_lahir: document.getElementById('f_tanggal_lahir').value,
+          agama: document.getElementById('f_agama').value,
+          alamat_lengkap: document.getElementById('f_alamat_lengkap').value.trim(),
+          rt_rw: document.getElementById('f_rt_rw').value.trim(),
+          desa_kelurahan: document.getElementById('f_desa_kelurahan').value.trim(),
+          kecamatan: document.getElementById('f_kecamatan').value.trim(),
+          kabupaten_kota: document.getElementById('f_kabupaten_kota').value.trim(),
+          provinsi: document.getElementById('f_provinsi').value.trim(),
+          kode_pos: document.getElementById('f_kode_pos').value.trim(),
+          no_hp: document.getElementById('f_no_hp').value.trim(),
+          email: document.getElementById('f_email').value.trim(),
+          tinggal_bersama: document.getElementById('f_tinggal_bersama').value,
+          jarak_sekolah_km: document.getElementById('f_jarak_sekolah_km').value,
+          transportasi: document.getElementById('f_transportasi').value,
+          prestasi: document.getElementById('f_prestasi').value.trim(),
+          riwayat_bansos: document.getElementById('f_riwayat_bansos').value,
+          kebutuhan_khusus: document.getElementById('f_kebutuhan_khusus').value.trim()
+        },
+        sekolah: {
+          nama_sekolah: document.getElementById('f_nama_sekolah').value.trim(),
+          npsn: document.getElementById('f_npsn').value.trim(),
+          status_sekolah: document.getElementById('f_status_sekolah').value,
+          alamat_sekolah: document.getElementById('f_alamat_sekolah').value.trim(),
+          tahun_lulus: document.getElementById('f_tahun_lulus').value,
+          no_ijazah_skl: document.getElementById('f_no_ijazah_skl').value.trim()
+        },
+        ortu: {
+          nama_ayah: document.getElementById('f_nama_ayah').value.trim(),
+          nik_ayah: document.getElementById('f_nik_ayah').value.trim(),
+          pekerjaan_ayah: document.getElementById('f_pekerjaan_ayah').value.trim(),
+          pendidikan_ayah: document.getElementById('f_pendidikan_ayah').value,
+          no_hp_ayah: document.getElementById('f_no_hp_ayah').value.trim(),
+          nama_ibu: document.getElementById('f_nama_ibu').value.trim(),
+          nik_ibu: document.getElementById('f_nik_ibu').value.trim(),
+          pekerjaan_ibu: document.getElementById('f_pekerjaan_ibu').value.trim(),
+          pendidikan_ibu: document.getElementById('f_pendidikan_ibu').value,
+          no_hp_ibu: document.getElementById('f_no_hp_ibu').value.trim(),
+          nama_wali: document.getElementById('f_nama_wali').value.trim(),
+          alamat_ortu_wali: document.getElementById('f_alamat_ortu_wali').value.trim(),
+          penghasilan_ortu: document.getElementById('f_penghasilan_ortu').value
+        },
+        pilihan: {
+          pilihan_1: document.getElementById('f_pilihan_1').value,
+          pilihan_2: document.getElementById('f_pilihan_2').value
+        }
+      };
+    }
+
+    async function handleSaveDraft(showPopup = true) {
+      const payload = collectFormPayload();
+      if (!payload.siswa.nama_lengkap) {
+        showToast('warning', 'Data Belum Ada', 'Isi minimal Nama Lengkap siswa sebelum menyimpan draft.');
+        return false;
+      }
+      setLoading(true, 'Menyimpan draft...');
+      try {
+        const res = await callGas('saveDraftRegistration', payload);
+        if (!res.ok) throw new Error(res.message);
+        STATE.draft.id_pendaftar = res.data.id_pendaftar;
+        STATE.draft.no_pendaftaran = res.data.no_pendaftaran || STATE.draft.no_pendaftaran;
+        STATE.draft.kode_akses = res.data.kode_akses;
+        STATE.lastSavedSnapshot = JSON.stringify(collectFormPayload());
+        document.getElementById('lblDraftId').textContent = STATE.draft.no_pendaftaran || STATE.draft.id_pendaftar;
+        document.getElementById('lblKodeAkses').textContent = STATE.draft.kode_akses;
+        document.getElementById('draftBadgeBox').classList.remove('d-none');
+        updateReadinessUI(res.data.readiness);
+        if (showPopup) {
+          Swal.fire({
+            icon: 'success', title: 'Draft Tersimpan',
+            html: `Simpan informasi berikut untuk melanjutkan nanti:<br/><div class="bg-light rounded p-2 mt-2 border"><div>ID / No. Daftar: <strong>${esc(STATE.draft.no_pendaftaran || STATE.draft.id_pendaftar)}</strong></div><div>Kode Akses: <strong class="text-orange">${esc(STATE.draft.kode_akses)}</strong></div></div>`,
+            confirmButtonColor: '#0B2E59'
+          });
+        }
+        return true;
+      } catch (err) {
+        showToast('error', 'Gagal Menyimpan Draft', err.message);
+        return false;
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderDocUploadCards() {
+      if (!STATE.publicData) return;
+      const grid = document.getElementById('docUploadGrid');
+      const docsConfig = STATE.publicData.dokumenConfig || [];
+      grid.innerHTML = docsConfig.map((d) => {
+        const up = STATE.draft.dokumen[d.kode];
+        const isInvalid = up && (up.status_verifikasi === 'Tidak Valid' || up.status_verifikasi === 'Perlu Upload Ulang');
+        const cardCls = up ? (isInvalid ? 'invalid' : 'uploaded') : '';
+        return `<div class="col-md-6"><div class="doc-card ${cardCls}" id="docCard-${d.kode}">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div><div class="fw-bold text-navy small">${esc(d.label)}</div><span class="badge ${d.wajib ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary'}" style="font-size:0.65rem;">${d.wajib ? 'WAJIB' : 'OPSIONAL'}</span></div>
+            <span class="badge ${up ? (isInvalid ? 'bg-danger' : 'bg-success') : 'bg-secondary'}" style="font-size:0.68rem;">${up ? esc(up.status_verifikasi) : 'Belum Upload'}</span>
+          </div>
+          ${up ? `<div class="d-flex align-items-center gap-2 mb-2">${up.thumb ? `<img src="${up.thumb}" class="doc-thumb" alt="preview" />` : '<div class="doc-thumb d-flex align-items-center justify-content-center bg-white"><i class="bi bi-file-earmark-pdf text-danger fs-4"></i></div>'}
+            <div class="small lh-sm overflow-hidden"><div class="fw-semibold text-truncate">${esc(up.nama_file_asli)}</div><div class="text-muted">${up.ukuran_kb} KB</div>${up.catatan_dokumen ? `<div class="text-danger fw-semibold">${esc(up.catatan_dokumen)}</div>` : ''}</div></div>` : ''}
+          <div><input type="file" class="form-control form-control-sm" id="fileInput-${d.kode}" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload('${d.kode}', this)" /></div>
+        </div></div>`;
+      }).join('');
+    }
+
+    async function handleFileUpload(kodeDokumen, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const maxMb = Number((STATE.publicData && STATE.publicData.settings.MAX_UKURAN_FILE_MB) || 2);
+      if (file.size > maxMb * 1024 * 1024) { inputEl.value = ''; showToast('warning', 'Ukuran File Terlalu Besar', `Maksimal ukuran file adalah ${maxMb} MB.`); return; }
+      if (!STATE.draft.id_pendaftar) {
+        const saved = await handleSaveDraft(false);
+        if (!saved) { inputEl.value = ''; return; }
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        setLoading(true, `Mengunggah ${kodeDokumen}...`);
+        try {
+          const dataUrl = reader.result;
+          const res = await callGas('uploadDocument', { id_pendaftar: STATE.draft.id_pendaftar, kode_akses: STATE.draft.kode_akses, jenis_dokumen: kodeDokumen, file_name: file.name, mime_type: file.type, base64_data: dataUrl });
+          if (!res.ok) throw new Error(res.message);
+          STATE.draft.dokumen[kodeDokumen] = { ...res.data, thumb: file.type.startsWith('image/') ? dataUrl : '' };
+          renderDocUploadCards();
+          updateReadinessUI(res.data.readiness);
+          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2200 });
+        } catch (err) {
+          inputEl.value = '';
+          showToast('error', 'Gagal Upload', err.message);
+        } finally { setLoading(false); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateReadinessUI(readiness) {
+      const box = document.getElementById('readinessBadges');
+      const miss = document.getElementById('readinessMissingText');
+      if (!readiness) { box.innerHTML = '<span class="badge bg-secondary">Data belum lengkap</span>'; miss.textContent = ''; return; }
+      box.innerHTML =
+        (readiness.dataComplete ? '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Data lengkap</span>' : '<span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle me-1"></i>Data belum lengkap</span>') +
+        (readiness.docsComplete ? '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Dokumen lengkap</span>' : '<span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle me-1"></i>Dokumen belum lengkap</span>') +
+        (readiness.dataComplete && readiness.docsComplete ? '<span class="badge bg-navy"><i class="bi bi-send me-1"></i>Siap diajukan</span>' : '');
+      const messages = [];
+      if (readiness.missingFields && readiness.missingFields.length) messages.push('Data kurang: ' + readiness.missingFields.join(', '));
+      if (readiness.missingDocs && readiness.missingDocs.length) messages.push('Dokumen kurang: ' + readiness.missingDocs.join(', '));
+      miss.textContent = messages.join(' | ');
+    }
+
+    async function handleSubmitFinal() {
+      if (STATE.isSubmitting) return;
+      const conf = await Swal.fire({ icon: 'question', title: 'Kunci & Ajukan Pendaftaran?', text: 'Setelah diajukan, data dan dokumen akan dikunci untuk proses verifikasi panitia.', showCancelButton: true, confirmButtonColor: '#F77F00', cancelButtonColor: '#64748B', confirmButtonText: 'Ya, Ajukan Sekarang', cancelButtonText: 'Periksa Lagi' });
+      if (!conf.isConfirmed) return;
+      const btnSubmit = document.getElementById('btnSubmitFinal');
+      STATE.isSubmitting = true;
+      if (btnSubmit) btnSubmit.disabled = true;
+      try {
+        const currentSnapshot = JSON.stringify(collectFormPayload());
+        if (!STATE.draft.id_pendaftar || currentSnapshot !== STATE.lastSavedSnapshot) {
+          const saved = await handleSaveDraft(false);
+          if (!saved) return;
+        }
+        setLoading(true, 'Mengunci & mengajukan pendaftaran...');
+        const res = await callGas('submitFinalRegistration', { id_pendaftar: STATE.draft.id_pendaftar, kode_akses: STATE.draft.kode_akses });
+        if (!res.ok) throw new Error(res.message);
+        const psgPayload = {
+          nik_siswa: document.getElementById('f_psg_nik_siswa').value.replace(/\D/g, ''),
+          nik_ortu_wali: document.getElementById('f_psg_nik_ortu_wali').value.replace(/\D/g, ''),
+          no_akta_kelahiran: document.getElementById('f_psg_no_akta_kelahiran').value.trim(),
+          npwp: document.getElementById('f_psg_npwp').value.trim(),
+          nisn: document.getElementById('f_psg_nisn').value.replace(/\D/g, '')
+        };
+        if (psgPayload.nik_siswa.length === 16 && psgPayload.nik_ortu_wali.length === 16 && psgPayload.nisn.length === 10) {
+          try { await callGas('savePsgData', psgPayload); } catch (psgErr) { console.warn('PSG save warning:', psgErr); }
+        }
+        setLoading(false);
+        await Swal.fire({
+          icon: 'success', title: 'Pendaftaran Berhasil Diajukan!',
+          html: `Catat dan simpan bukti ini:<br/><div class="bg-light border rounded p-3 mt-2 text-start"><div><strong>Nama:</strong> ${esc(res.data.nama_lengkap)}</div><div><strong>No. Pendaftaran:</strong> <span class="text-navy fw-bold">${esc(res.data.no_pendaftaran)}</span></div><div><strong>Kode Akses:</strong> <span class="text-orange fw-bold">${esc(res.data.kode_akses)}</span></div><div><strong>Status:</strong> ${esc(res.data.status_pendaftaran)}</div></div>`,
+          confirmButtonColor: '#0B2E59', confirmButtonText: 'Cek Status & Cetak Bukti'
+        });
+        document.getElementById('chk_no').value = res.data.no_pendaftaran;
+        document.getElementById('chk_code').value = res.data.kode_akses;
+        showPublicView('status');
+        fetchAndRenderStatus(res.data.no_pendaftaran, res.data.kode_akses);
+      } catch (err) {
+        showToast('error', 'Pengajuan Belum Dapat Diproses', err.message);
+      } finally {
+        setLoading(false);
+        STATE.isSubmitting = false;
+        if (btnSubmit) btnSubmit.disabled = false;
+      }
+    }
+
+    async function handleCheckStatus(e) {
+      e.preventDefault();
+      await fetchAndRenderStatus(document.getElementById('chk_no').value.trim(), document.getElementById('chk_code').value.trim());
+    }
+
+    async function fetchAndRenderStatus(no, code) {
+      setLoading(true, 'Mencari data pendaftaran...');
+      try {
+        const res = await callGas('checkRegistrationStatus', no, code);
+        if (!res.ok) throw new Error(res.message);
+        const d = res.data;
+        const box = document.getElementById('statusResultBox');
+        box.classList.remove('d-none');
+        const pilihanStr = (d.pilihan_jurusan || []).map((p) => `Pilihan ${p.urutan}: ${p.nama_jurusan}`).join(' &bull; ') || '-';
+        const docRows = (d.dokumen || []).map((doc) => `<tr><td class="fw-semibold">${esc(doc.label)}</td><td>${esc(doc.nama_file_asli)} <small class="text-muted">(${doc.ukuran_kb} KB)</small></td><td><span class="badge ${doc.status_verifikasi === 'Valid' ? 'bg-success' : (doc.status_verifikasi === 'Belum Diperiksa' ? 'bg-secondary' : 'bg-danger')}">${esc(doc.status_verifikasi)}</span></td><td class="small text-danger">${esc(doc.catatan_dokumen || '-')}</td></tr>`).join('');
+        const timelineHtml = (d.riwayat_status || []).map((h) => `<div class="timeline-item"><div class="timeline-dot"></div><div class="d-flex justify-content-between flex-wrap"><strong class="small text-navy">${esc(h.status_baru)}</strong><small class="text-muted">${esc(h.waktu_ubah)}</small></div><div class="small text-muted">${esc(h.catatan || '')} <span class="fst-italic">(${esc(h.nama_pengubah || '')})</span></div></div>`).join('');
+        box.innerHTML = `<div class="card-soft p-4 mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 border-bottom pb-3 mb-3">
+            <div><div class="small text-muted">No. Pendaftaran: <strong class="text-navy">${esc(d.no_pendaftaran || d.id_pendaftar)}</strong></div><h4 class="fw-bold text-navy mb-1">${esc(d.nama_lengkap)}</h4><div class="small text-muted">NISN: ${esc(d.nisn || '-')} &bull; Asal: ${esc(d.asal_sekolah)}</div><div class="small mt-1 fw-semibold text-primary">${pilihanStr}</div></div>
+            <div class="text-md-end"><div class="mb-2">${renderStatusBadge(d.status_pendaftaran)}</div><div class="d-flex flex-wrap gap-2 justify-content-md-end"><button class="btn btn-sm btn-outline-primary" onclick="printReceiptPublic('${esc(d.no_pendaftaran || d.id_pendaftar)}','${esc(d.kode_akses)}')"><i class="bi bi-printer me-1"></i>Cetak Bukti PDF</button>${d.can_edit ? `<button class="btn btn-sm btn-orange" onclick="openDraftForEdit('${esc(d.no_pendaftaran || d.id_pendaftar)}','${esc(d.kode_akses)}')"><i class="bi bi-pencil-square me-1"></i>Perbaiki / Lanjutkan</button>` : ''}</div></div>
+          </div>
+          ${d.catatan_verifikator ? `<div class="alert alert-warning small mb-3"><strong><i class="bi bi-chat-left-text me-1"></i>Catatan Panitia:</strong> ${esc(d.catatan_verifikator)}</div>` : ''}
+          ${d.can_take_test ? `<div class="alert alert-success d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div><strong>Berkas Anda Sudah Valid!</strong><br /><span class="small">Silakan lanjutkan mengerjakan Tes Tulis &amp; Survei Karakter.</span></div>
+            <button class="btn btn-navy btn-sm" onclick="startTestAndSurvey('${esc(d.no_pendaftaran || d.id_pendaftar)}','${esc(d.kode_akses)}')"><i class="bi bi-play-circle me-1"></i>Mulai Tes &amp; Survei</button>
+          </div>` : ''}
+          ${d.test_status === 'SELESAI' ? `<div class="alert alert-info small mb-3">
+            <strong><i class="bi bi-check2-circle me-1"></i>Tes Tulis &amp; Survei Karakter Selesai</strong><br />
+            Dikerjakan pada: ${esc((d.test_result_summary && d.test_result_summary.waktu_selesai) || '-')}
+          </div>` : ''}
+          <h6 class="fw-bold text-navy mb-2">Status Dokumen Persyaratan</h6>
+          <div class="table-responsive mb-4"><table class="table table-sm table-bordered align-middle mb-0 small"><thead class="table-light"><tr><th>Dokumen</th><th>Nama File</th><th>Status</th><th>Catatan Verifikator</th></tr></thead><tbody>${docRows || '<tr><td colspan="4" class="text-center text-muted">Belum ada dokumen diunggah.</td></tr>'}</tbody></table></div>
+          <h6 class="fw-bold text-navy mb-3">Riwayat Status Pendaftaran</h6>
+          <div class="timeline">${timelineHtml || '<div class="small text-muted">Belum ada riwayat.</div>'}</div>
+        </div>`;
+      } catch (err) {
+        document.getElementById('statusResultBox').classList.add('d-none');
+        showToast('error', 'Data Tidak Ditemukan', err.message);
+      } finally { setLoading(false); }
+    }
+
+    async function openDraftForEdit(noOrId, kodeAkses) {
+      setLoading(true, 'Memuat data formulir...');
+      try {
+        const res = await callGas('getDraftForEdit', noOrId, kodeAkses);
+        if (!res.ok) throw new Error(res.message);
+        const { siswa, ortu, sekolah, pilihan, dokumen } = res.data;
+        STATE.draft = { id_pendaftar: siswa.id_pendaftar, no_pendaftaran: siswa.no_pendaftaran || '', kode_akses: siswa.kode_akses, status_pendaftaran: siswa.status_pendaftaran, dokumen: {} };
+        (dokumen || []).forEach((doc) => { STATE.draft.dokumen[doc.jenis_dokumen] = doc; });
+        Object.keys(siswa).forEach((k) => { const el = document.getElementById('f_' + k); if (el) el.value = siswa[k] || ''; });
+        document.getElementById(siswa.daftar_sekolah_lain === 'Ya' ? 'q_lain_ya' : 'q_lain_tidak').checked = true;
+        toggleSekolahLainInput();
+        document.getElementById('f_nama_sekolah_lain').value = siswa.nama_sekolah_lain || '';
+        document.getElementById(siswa.kk_banten === 'Tidak' ? 'q_kk_banten_tidak' : 'q_kk_banten_ya').checked = true;
+        Object.keys(sekolah).forEach((k) => { const el = document.getElementById('f_' + k); if (el) el.value = sekolah[k] || ''; });
+        Object.keys(ortu).forEach((k) => { const el = document.getElementById('f_' + k); if (el) el.value = ortu[k] || ''; });
+        document.getElementById('f_pilihan_1').value = pilihan.pilihan_1 || '';
+        document.getElementById('f_pilihan_2').value = pilihan.pilihan_2 || '';
+        STATE.lastSavedSnapshot = JSON.stringify(collectFormPayload());
+        document.getElementById('lblDraftId').textContent = STATE.draft.no_pendaftaran || STATE.draft.id_pendaftar;
+        document.getElementById('lblKodeAkses').textContent = STATE.draft.kode_akses;
+        document.getElementById('draftBadgeBox').classList.remove('d-none');
+        if (siswa.status_pendaftaran === 'Perlu Perbaikan') {
+          document.getElementById('revisionAlertText').textContent = siswa.catatan_verifikator || 'Silakan perbaiki data atau upload ulang dokumen yang ditandai tidak valid, lalu ajukan ulang.';
+          document.getElementById('revisionAlertBox').classList.remove('d-none');
+        } else { document.getElementById('revisionAlertBox').classList.add('d-none'); }
+        renderDocUploadCards();
+        showPublicView('form');
+        goToStep(siswa.status_pendaftaran === 'Perlu Perbaikan' ? 6 : 1);
+      } catch (err) { showToast('error', 'Gagal Membuka Formulir', err.message); } finally { setLoading(false); }
+    }
+
+    async function printReceiptPublic(no, code) { await fetchAndPrintReceipt(no, code, ''); }
+    async function printReceiptFromAdmin() { if (STATE.activeDetailId) await fetchAndPrintReceipt(STATE.activeDetailId, '', STATE.session.token); }
+    async function fetchAndPrintReceipt(no, code, token) {
+      setLoading(true, 'Menyiapkan bukti pendaftaran...');
+      try {
+        const res = await callGas('getRegistrationReceiptData', no, code, token);
+        if (!res.ok) throw new Error(res.message);
+        const { sekolah_info, pendaftar, sekolah_asal, nama_ortu, pilihan, dokumen, hasil_tes_survei, dicetak_pada } = res.data;
+        const logoUrl = (sekolah_info.logo_url && sekolah_info.logo_url.startsWith('http')) ? sekolah_info.logo_url : DEFAULT_LOGO_SVG;
+        const printArea = document.getElementById('printArea');
+        printArea.classList.remove('d-none');
+
+        const testBlockHtml = hasil_tes_survei ? `
+          <h6 class="fw-bold small mb-2">Hasil Tes Tulis, Survei Karakter &amp; Minat Bakat</h6>
+          <table class="table table-sm table-bordered small mb-4">
+            <tr><th width="32%">Status Pengerjaan</th><td>${esc(hasil_tes_survei.status_pengerjaan || 'SELESAI')}</td></tr>
+            <tr><th>Skor Tes Tulis</th><td>${esc(hasil_tes_survei.skor_tes_tulis ?? '-')} (${esc(hasil_tes_survei.jumlah_benar ?? 0)}/${esc(hasil_tes_survei.total_soal_tes ?? 0)})</td></tr>
+            <tr><th>Skor Survei Karakter</th><td>${esc(hasil_tes_survei.skor_survei_karakter ?? '-')}</td></tr>
+            <tr><th>Ringkasan Karakter</th><td>${esc(hasil_tes_survei.ringkasan_karakter || '-')}</td></tr>
+            ${hasil_tes_survei.minat_bakat_hasil ? `<tr><th>Rekomendasi Minat Bakat</th><td>${esc(hasil_tes_survei.minat_bakat_hasil)}</td></tr>` : ''}
+            <tr><th>Waktu Selesai</th><td>${esc(hasil_tes_survei.waktu_selesai || '-')}</td></tr>
+          </table>` : '';
+
+        printArea.innerHTML = `<div style="border-bottom: 4px solid #0B2E59; padding-bottom: 12px; margin-bottom: 16px;" class="d-flex align-items-center gap-3">
+          <img src="${logoUrl}" width="72" height="72" class="school-logo" />
+          <div><div style="font-size: 1.25rem; font-weight: 800; color: #0B2E59;">BUKTI PENDAFTARAN SPMB ${esc(sekolah_info.tahun)}</div><div style="font-size: 1.05rem; font-weight: 700;">${esc(sekolah_info.nama)}</div><div style="font-size: 0.85rem; color: #475569;">${esc(sekolah_info.alamat)} &bull; Telp/WA: ${esc(sekolah_info.kontak)}</div></div>
+        </div>
+        <div class="row mb-3 small"><div class="col-6"><strong>No. Pendaftaran:</strong> <span style="font-size:1.1rem;color:#0B2E59;font-weight:800;">${esc(pendaftar.no_pendaftaran)}</span></div><div class="col-6 text-end"><strong>Kode Akses:</strong> <span style="font-size:1.05rem;color:#F77F00;font-weight:800;">${esc(pendaftar.kode_akses)}</span></div></div>
+        <table class="table table-sm table-bordered small mb-3">
+          <tr><th width="32%">Nama Lengkap</th><td>${esc(pendaftar.nama_lengkap)}</td></tr>
+          <tr><th>NIK / NISN</th><td>${esc(pendaftar.nik)} / ${esc(pendaftar.nisn)}</td></tr>
+          <tr><th>Jenis Kelamin / TTL</th><td>${esc(pendaftar.jenis_kelamin)} &bull; ${esc(pendaftar.tempat_lahir)}, ${esc(pendaftar.tanggal_lahir)}</td></tr>
+          <tr><th>Alamat</th><td>${esc(pendaftar.alamat_lengkap)}</td></tr>
+          <tr><th>No. HP / WhatsApp</th><td>${esc(pendaftar.no_hp)}</td></tr>
+          <tr><th>Asal Sekolah</th><td>${esc(sekolah_asal)}</td></tr>
+          <tr><th>Orang Tua / Wali</th><td>${esc(nama_ortu)}</td></tr>
+          <tr><th>Pilihan Program Keahlian</th><td>${(pilihan || []).map((p) => `Pilihan ${p.urutan}: ${esc(p.nama_jurusan)}`).join('<br/>')}</td></tr>
+          <tr><th>Status Pendaftaran</th><td><strong>${esc(pendaftar.status_pendaftaran)}</strong></td></tr>
+        </table>
+        <h6 class="fw-bold small mb-2">Daftar Dokumen Terunggah</h6>
+        <table class="table table-sm table-bordered small mb-4"><thead><tr><th>Dokumen</th><th>Nama File</th><th>Status</th></tr></thead><tbody>${(dokumen || []).map((d) => `<tr><td>${esc(d.label)}</td><td>${esc(d.nama_file_asli)}</td><td>${esc(d.status_verifikasi)}</td></tr>`).join('')}</tbody></table>
+        ${testBlockHtml}
+        <div class="d-flex justify-content-between small mt-4"><div>Dicetak pada: ${esc(dicetak_pada)}</div><div class="text-center" style="width: 220px;"><div>Panitia SPMB</div><div style="height: 55px;"></div><div class="border-top border-dark pt-1 fw-semibold">${esc(sekolah_info.nama)}</div></div></div>`;
+
+        const originalTitle = document.title;
+        const safeName = String(pendaftar.nama_lengkap || 'Siswa')
+          .trim()
+          .replace(/[^a-zA-Z0-9\s_-]/g, '')
+          .replace(/\s+/g, '_');
+        const safeNo = String(pendaftar.no_pendaftaran || pendaftar.id_pendaftar || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        document.title = `Bukti_SPMB_${safeName}${safeNo ? '_' + safeNo : ''}`;
+
+        const restoreTitle = () => {
+          document.title = originalTitle;
+          printArea.classList.add('d-none');
+          window.removeEventListener('afterprint', restoreTitle);
+        };
+        window.addEventListener('afterprint', restoreTitle);
+
+        setTimeout(() => {
+          window.print();
+          setTimeout(restoreTitle, 1000);
+        }, 300);
+      } catch (err) { showToast('error', 'Gagal Cetak Bukti', err.message); } finally { setLoading(false); }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      setLoading(true, 'Memverifikasi akun...');
+      try {
+        const res = await callGas('loginUser', document.getElementById('login_username').value.trim(), document.getElementById('login_password').value);
+        if (!res.ok) throw new Error(res.message);
+        STATE.session.token = res.data.token;
+        STATE.session.user = res.data.user;
+        sessionStorage.setItem('spmb_token', res.data.token);
+        document.getElementById('login_password').value = '';
+        enterAdminShell();
+      } catch (err) { showToast('error', 'Login Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function handleLogout() {
+      const token = STATE.session.token;
+      sessionStorage.removeItem('spmb_token');
+      STATE.session = { token: '', user: null };
+      if (token) { try { await callGas('logoutUser', token); } catch (e) {} }
+      showPublicView('home');
+    }
+
+    function enterAdminShell() {
+      document.getElementById('publicShell').classList.add('d-none');
+      document.getElementById('adminShell').classList.remove('d-none');
+      const user = STATE.session.user;
+      document.getElementById('sidebarUserName').textContent = user.nama_lengkap;
+      document.getElementById('sidebarUserRole').textContent = user.role;
+      document.querySelectorAll('.role-admin-only').forEach((el) => el.classList.toggle('d-none', user.role !== 'ADMIN'));
+      document.querySelectorAll('.role-admin-kepsek').forEach((el) => el.classList.toggle('d-none', user.role === 'VERIFIKATOR'));
+      showAdminPanel('dashboard');
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('adminSidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('show', open);
+    }
+
+    function showAdminPanel(panelName) {
+      toggleSidebar(false);
+      STATE.activeAdminPanel = panelName;
+      const titles = { dashboard: 'Dashboard Statistik PPDB', applicants: 'Verifikasi & Data Pendaftar', reports: 'Laporan & Ekspor Excel (CSV)', settings: 'Pengaturan Sistem, Kuota & Pengumuman', users: 'Manajemen Akun Petugas', logs: 'Audit Trail / Log Aktivitas' };
+      document.getElementById('adminPageTitle').textContent = titles[panelName] || panelName;
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('d-none'));
+      document.getElementById('panel-' + panelName).classList.remove('d-none');
+      document.querySelectorAll('.admin-sidebar .nav-item-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.panel === panelName));
+      refreshCurrentAdminPanel();
+    }
+
+    function refreshCurrentAdminPanel() {
+      const p = STATE.activeAdminPanel;
+      if (p === 'dashboard') loadDashboard();
+      else if (p === 'applicants') loadApplicants();
+      else if (p === 'settings') loadAdminSettings();
+      else if (p === 'users') loadUsers();
+      else if (p === 'logs') loadLogs();
+    }
+
+    function resetDashFilters() {
+      document.getElementById('dashFilterJurusan').value = '';
+      document.getElementById('dashFilterStatus').value = '';
+      document.getElementById('dashFilterMulai').value = '';
+      document.getElementById('dashFilterSelesai').value = '';
+      loadDashboard();
+    }
+
+    async function loadDashboard() {
+      setLoading(true, 'Memuat statistik...');
+      try {
+        const res = await callGas('getDashboardStats', STATE.session.token, {
+          kode_jurusan: document.getElementById('dashFilterJurusan').value,
+          status: document.getElementById('dashFilterStatus').value,
+          tgl_mulai: document.getElementById('dashFilterMulai').value,
+          tgl_selesai: document.getElementById('dashFilterSelesai').value
+        });
+        if (!res.ok) throw new Error(res.message);
+        const { kpi, by_gender, by_kecamatan, by_sekolah, by_jurusan } = res.data;
+        const cards = [
+          { label: 'Total Pendaftar', val: kpi.total, border: '#0B2E59' }, { label: 'Hari Ini', val: kpi.hari_ini, border: '#1565C0' },
+          { label: 'Menunggu Verifikasi', val: kpi.menunggu_verifikasi, border: '#F59E0B' }, { label: 'Diverifikasi / Valid', val: kpi.diverifikasi, border: '#16A34A' },
+          { label: 'Perlu Perbaikan', val: kpi.perlu_perbaikan, border: '#F77F00' }, { label: 'Diterima', val: kpi.diterima, border: '#0F766E' },
+          { label: 'Belum Daftar Ulang', val: kpi.belum_daftar_ulang, border: '#64748B' }
+        ];
+        document.getElementById('dashboardKpiRow').innerHTML = cards.map((c) => `<div class="col-6 col-md-4 col-xl-3"><div class="card-soft kpi-card" style="border-left-color:${c.border};"><div class="small text-muted fw-semibold">${c.label}</div><div class="kpi-value">${c.val}</div></div></div>`).join('');
+        renderBarChart('chartJurusan', by_jurusan.map((j) => j.kode_jurusan), [{ label: 'Pendaftar', data: by_jurusan.map((j) => j.jumlah_pendaftar), backgroundColor: '#0B2E59' }, { label: 'Kuota', data: by_jurusan.map((j) => j.kuota_total), backgroundColor: '#CBD5E1' }]);
+        renderDoughnutChart('chartGender', ['Laki-laki', 'Perempuan'], [by_gender.L, by_gender.P]);
+        renderBarChart('chartSekolah', by_sekolah.map((x) => x.label), [{ label: 'Jumlah', data: by_sekolah.map((x) => x.jumlah), backgroundColor: '#1565C0' }], true);
+        renderBarChart('chartKecamatan', by_kecamatan.map((x) => x.label), [{ label: 'Jumlah', data: by_kecamatan.map((x) => x.jumlah), backgroundColor: '#F77F00' }], true);
+      } catch (err) { showToast('error', 'Gagal Memuat Dashboard', err.message); } finally { setLoading(false); }
+    }
+
+    function renderBarChart(canvasId, labels, datasets, horizontal = false) {
+      if (STATE.charts[canvasId]) STATE.charts[canvasId].destroy();
+      STATE.charts[canvasId] = new Chart(document.getElementById(canvasId).getContext('2d'), {
+        type: 'bar', data: { labels, datasets },
+        options: { responsive: true, maintainAspectRatio: false, indexAxis: horizontal ? 'y' : 'x', plugins: { legend: { display: datasets.length > 1 } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+    }
+
+    function renderDoughnutChart(canvasId, labels, data) {
+      if (STATE.charts[canvasId]) STATE.charts[canvasId].destroy();
+      STATE.charts[canvasId] = new Chart(document.getElementById(canvasId).getContext('2d'), {
+        type: 'doughnut', data: { labels, datasets: [{ data, backgroundColor: ['#0B2E59', '#F77F00'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function debounceLoadApplicants() { clearTimeout(STATE.searchTimer); STATE.searchTimer = setTimeout(loadApplicants, 350); }
+
+    async function loadApplicants() {
+      setLoading(true, 'Memuat daftar pendaftar...');
+      try {
+        const res = await callGas('getApplicantsList', STATE.session.token, { search: document.getElementById('appSearch').value.trim(), status: document.getElementById('appFilterStatus').value, kode_jurusan: document.getElementById('appFilterJurusan').value });
+        if (!res.ok) throw new Error(res.message);
+        const body = document.getElementById('applicantsTableBody');
+        body.innerHTML = !res.data.length
+          ? '<tr><td colspan="11" class="text-center py-4 text-muted">Tidak ada data pendaftar yang cocok.</td></tr>'
+          : res.data.map((r) => `<tr>
+              <td class="fw-bold text-navy">${esc(r.no_pendaftaran)}</td><td>${esc(String(r.tanggal_daftar).slice(0, 10))}</td>
+              <td class="fw-semibold">${esc(r.nama_lengkap)}</td><td>${esc(r.nisn)}</td><td>${esc(r.asal_sekolah)}</td>
+              <td><span class="badge bg-light text-navy border">${esc(r.pilihan_jurusan)}</span></td>
+              <td><span class="badge ${r.kelengkapan_data === 'Lengkap' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'}">${esc(r.kelengkapan_data)}</span></td>
+              <td><span class="badge ${r.kelengkapan_dokumen === 'Lengkap' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'}">${esc(r.kelengkapan_dokumen)}</span></td>
+              <td>${renderStatusBadge(r.status_pendaftaran)}</td><td>${esc(r.nama_verifikator)}</td>
+              <td class="text-end"><button class="btn btn-sm btn-navy" onclick="openVerifyModal('${esc(r.id_pendaftar)}')"><i class="bi bi-search me-1"></i>Periksa</button></td>
+            </tr>`).join('');
+      } catch (err) { showToast('error', 'Gagal Memuat Pendaftar', err.message); } finally { setLoading(false); }
+    }
+
+    async function openVerifyModal(idPendaftar) {
+      STATE.activeDetailId = idPendaftar;
+      setLoading(true, 'Membuka berkas pendaftar...');
+      try {
+        const res = await callGas('getApplicantDetail', STATE.session.token, idPendaftar);
+        if (!res.ok) throw new Error(res.message);
+        const { pendaftar, ortu, sekolah, pilihan, dokumen, hasil_tes_survei } = res.data;
+        const canVerify = STATE.session.user.role === 'ADMIN' || STATE.session.user.role === 'VERIFIKATOR';
+        const isAdmin = STATE.session.user.role === 'ADMIN';
+        document.getElementById('vmSubtitle').textContent = `${pendaftar.no_pendaftaran || pendaftar.id_pendaftar} — ${pendaftar.nama_lengkap} (${pendaftar.status_pendaftaran})`;
+        const docCardsHtml = (dokumen || []).map((doc) => `<div class="col-md-6"><div class="border rounded-3 p-3 bg-light h-100">
+          <div class="d-flex justify-content-between align-items-start mb-2"><div><div class="fw-bold text-navy small">${esc(doc.label)}</div><div class="small text-muted">${esc(doc.nama_file_asli)} (${doc.ukuran_kb} KB)</div></div><button class="btn btn-sm btn-outline-primary" onclick="previewUploadedDoc('${esc(doc.id_dokumen)}','${esc(doc.label)}')"><i class="bi bi-eye me-1"></i>Buka</button></div>
+          <div class="row g-2"><div class="col-12"><select class="form-select form-select-sm js-doc-status" data-doc-id="${esc(doc.id_dokumen)}" ${canVerify ? '' : 'disabled'}>${['Belum Diperiksa', 'Valid', 'Tidak Valid', 'Perlu Upload Ulang'].map((st) => `<option value="${st}" ${doc.status_verifikasi === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+          <div class="col-12"><input type="text" class="form-control form-control-sm js-doc-note" data-doc-id="${esc(doc.id_dokumen)}" placeholder="Catatan dokumen (opsional/alasan)" value="${esc(doc.catatan_dokumen || '')}" ${canVerify ? '' : 'disabled'} /></div></div>
+        </div></div>`).join('');
+        document.getElementById('verifyModalBody').innerHTML = `
+          <div class="card-soft p-3 mb-3">
+            <h6 class="fw-bold text-navy border-bottom pb-2 mb-3">1. Pemeriksaan Identitas, Orang Tua &amp; Sekolah Asal</h6>
+            <div class="row g-3 small mb-3">
+              <div class="col-md-4"><strong>Nama:</strong> ${esc(pendaftar.nama_lengkap)}</div><div class="col-md-4"><strong>NIK:</strong> ${esc(pendaftar.nik)}</div><div class="col-md-4"><strong>NISN:</strong> ${esc(pendaftar.nisn)}</div>
+              <div class="col-md-4"><strong>TTL:</strong> ${esc(pendaftar.tempat_lahir)}, ${esc(pendaftar.tanggal_lahir)}</div><div class="col-md-4"><strong>No. HP:</strong> ${esc(pendaftar.no_hp)}</div><div class="col-md-4"><strong>Asal Sekolah:</strong> ${esc(sekolah.nama_sekolah || '-')}</div>
+              <div class="col-md-4"><strong>Nama Ayah:</strong> ${esc(ortu.nama_ayah || '-')}</div><div class="col-md-4"><strong>Nama Ibu:</strong> ${esc(ortu.nama_ibu || '-')}</div><div class="col-md-4"><strong>Pilihan Jurusan:</strong> ${(pilihan || []).map((c) => c.kode_jurusan).join(' / ') || '-'}</div>
+              <div class="col-md-4"><strong>Daftar Sekolah Lain:</strong> ${esc(pendaftar.daftar_sekolah_lain || 'Tidak')}${pendaftar.daftar_sekolah_lain === 'Ya' && pendaftar.nama_sekolah_lain ? ' (' + esc(pendaftar.nama_sekolah_lain) + ')' : ''}</div>
+              <div class="col-md-4"><strong>KK Domisili Banten:</strong> ${esc(pendaftar.kk_banten || '-')}</div>
+            </div>
+            <div class="row g-2 bg-light p-2 rounded border">
+              <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Cek Identitas</label><select class="form-select form-select-sm" id="chkIdentitas" ${canVerify ? '' : 'disabled'}><option value="Sesuai">Sesuai</option><option value="Perlu Perbaikan">Perlu Perbaikan</option></select></div>
+              <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Cek NIK &amp; NISN</label><select class="form-select form-select-sm" id="chkNikNisn" ${canVerify ? '' : 'disabled'}><option value="Sesuai">Sesuai</option><option value="Perlu Perbaikan">Perlu Perbaikan</option></select></div>
+              <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Cek Orang Tua</label><select class="form-select form-select-sm" id="chkOrtu" ${canVerify ? '' : 'disabled'}><option value="Sesuai">Sesuai</option><option value="Perlu Perbaikan">Perlu Perbaikan</option></select></div>
+              <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Cek Sekolah Asal</label><select class="form-select form-select-sm" id="chkSekolah" ${canVerify ? '' : 'disabled'}><option value="Sesuai">Sesuai</option><option value="Perlu Perbaikan">Perlu Perbaikan</option></select></div>
+            </div>
+          </div>
+          <div class="card-soft p-3 mb-3"><h6 class="fw-bold text-navy border-bottom pb-2 mb-3">2. Pemeriksaan Dokumen Unggahan</h6><div class="row g-2">${docCardsHtml || '<div class="col-12 small text-muted">Belum ada dokumen diunggah.</div>'}</div></div>
+          <div class="card-soft p-3 mb-3">
+            <h6 class="fw-bold text-navy border-bottom pb-2 mb-3">Hasil Tes Tulis &amp; Survei Karakter</h6>
+            ${hasil_tes_survei ? `<div class="row g-2 small">
+              <div class="col-md-3"><strong>Status:</strong> <span class="badge bg-success">${esc(hasil_tes_survei.status_pengerjaan || 'SELESAI')}</span></div>
+              <div class="col-md-3"><strong>Skor Tes Tulis:</strong> ${esc(hasil_tes_survei.skor_tes_tulis)} (${esc(hasil_tes_survei.jumlah_benar)}/${esc(hasil_tes_survei.total_soal_tes)})</div>
+              <div class="col-md-3"><strong>Skor Survei:</strong> ${esc(hasil_tes_survei.skor_survei_karakter)}</div>
+              <div class="col-md-3"><strong>Karakter:</strong> ${esc(hasil_tes_survei.ringkasan_karakter || '-')}</div>
+              <div class="col-12 text-muted">Selesai pada: ${esc(hasil_tes_survei.waktu_selesai || '-')}</div>
+            </div>` : '<div class="small text-muted">Siswa belum mengerjakan Tes Tulis &amp; Survei Karakter.</div>'}
+          </div>
+          <div class="card-soft p-3"><h6 class="fw-bold text-navy border-bottom pb-2 mb-3">3. Keputusan Verifikasi</h6>
+            <div class="mb-3"><label class="form-label small fw-semibold">Catatan Umum / Alasan Perbaikan (tampil kepada pendaftar)</label><textarea class="form-control form-control-sm" id="vmCatatanUmum" rows="2" ${canVerify ? '' : 'disabled'}>${esc(pendaftar.catatan_verifikator || '')}</textarea></div>
+            ${canVerify ? `<div class="d-flex flex-wrap gap-2"><button class="btn btn-sm btn-outline-secondary" onclick="submitVerification('SIMPAN')"><i class="bi bi-save me-1"></i>Simpan Pemeriksaan</button><button class="btn btn-sm btn-orange" onclick="submitVerification('MINTA_PERBAIKAN')"><i class="bi bi-arrow-repeat me-1"></i>Minta Perbaikan</button><button class="btn btn-sm btn-danger" onclick="submitVerification('TOLAK')"><i class="bi bi-x-circle me-1"></i>Tolak Pendaftaran</button><button class="btn btn-sm btn-success" onclick="submitVerification('VALID')"><i class="bi bi-check-circle me-1"></i>Terima / Validasi</button></div>` : '<div class="small text-muted">Mode lihat saja (Kepala Sekolah).</div>'}
+            ${isAdmin ? `<div class="mt-3 pt-3 border-top"><div class="small fw-bold text-navy mb-2">Keputusan Penerimaan Akhir (Khusus Admin)</div><div class="d-flex flex-wrap gap-2"><button class="btn btn-sm btn-navy" onclick="changeAdmission('Dinyatakan Diterima')">Tetapkan: Diterima</button><button class="btn btn-sm btn-outline-danger" onclick="changeAdmission('Tidak Diterima')">Tetapkan: Tidak Diterima</button><button class="btn btn-sm btn-outline-success" onclick="changeAdmission('Daftar Ulang Selesai')">Tandai: Daftar Ulang Selesai</button></div></div>` : ''}
+          </div>`;
+        new bootstrap.Modal(document.getElementById('verifyModal')).show();
+      } catch (err) { showToast('error', 'Gagal Membuka Detail', err.message); } finally { setLoading(false); }
+    }
+
+    async function previewUploadedDoc(idDokumen, label) {
+      setLoading(true, 'Mengambil pratinjau dokumen aman...');
+      try {
+        const res = await callGas('getDocumentPreview', STATE.session.token, idDokumen, '', '');
+        if (!res.ok) throw new Error(res.message);
+        document.getElementById('previewDocTitle').textContent = label + ' — ' + res.data.nama_file_asli;
+        document.getElementById('previewDocBody').innerHTML = res.data.mime_type.startsWith('image/')
+          ? `<img src="${res.data.data_uri}" class="img-fluid rounded shadow-sm" alt="Preview" />`
+          : `<iframe src="${res.data.data_uri}" style="width:100%;height:500px;border:none;" title="PDF Preview"></iframe>`;
+        new bootstrap.Modal(document.getElementById('docPreviewModal')).show();
+      } catch (err) { showToast('error', 'Gagal Membuka Dokumen', err.message); } finally { setLoading(false); }
+    }
+
+    async function submitVerification(keputusan) {
+      const docUpdates = [];
+      document.querySelectorAll('.js-doc-status').forEach((sel) => {
+        const docId = sel.dataset.docId;
+        const noteEl = document.querySelector(`.js-doc-note[data-doc-id="${docId}"]`);
+        docUpdates.push({ id_dokumen: docId, status_verifikasi: sel.value, catatan_dokumen: noteEl ? noteEl.value.trim() : '' });
+      });
+      setLoading(true, 'Menyimpan hasil verifikasi...');
+      try {
+        const res = await callGas('saveVerification', STATE.session.token, {
+          id_pendaftar: STATE.activeDetailId,
+          cek_identitas: document.getElementById('chkIdentitas').value,
+          cek_nik_nisn: document.getElementById('chkNikNisn').value,
+          cek_orang_tua: document.getElementById('chkOrtu').value,
+          cek_sekolah_asal: document.getElementById('chkSekolah').value,
+          keputusan, catatan_umum: document.getElementById('vmCatatanUmum').value.trim(), dokumen_updates: docUpdates
+        });
+        if (!res.ok) throw new Error(res.message);
+        bootstrap.Modal.getInstance(document.getElementById('verifyModal')).hide();
+        showToast('success', 'Berhasil', res.message);
+        loadApplicants();
+      } catch (err) { showToast('error', 'Verifikasi Belum Dapat Disimpan', err.message); } finally { setLoading(false); }
+    }
+
+    async function changeAdmission(newStatus) {
+      const conf = await Swal.fire({ icon: 'question', title: `Ubah status menjadi "${newStatus}"?`, showCancelButton: true, confirmButtonColor: '#0B2E59', confirmButtonText: 'Ya, Tetapkan' });
+      if (!conf.isConfirmed) return;
+      setLoading(true, 'Memperbarui keputusan...');
+      try {
+        const res = await callGas('updateAdmissionDecision', STATE.session.token, STATE.activeDetailId, newStatus, document.getElementById('vmCatatanUmum').value.trim());
+        if (!res.ok) throw new Error(res.message);
+        bootstrap.Modal.getInstance(document.getElementById('verifyModal')).hide();
+        showToast('success', 'Berhasil', res.message);
+        loadApplicants();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function loadAdminSettings() {
+      setLoading(true, 'Memuat pengaturan...');
+      try {
+        const res = await callGas('getAdminSettings', STATE.session.token);
+        if (!res.ok) throw new Error(res.message);
+        const { settings, majors, announcements } = res.data;
+        document.getElementById('settingsFormGrid').innerHTML = settings.map((s) => `<div class="col-md-6"><label class="form-label small fw-bold text-navy mb-1">${esc(s.kunci)}</label><input type="text" class="form-control form-control-sm js-setting-input" data-key="${esc(s.kunci)}" value="${esc(s.nilai)}" /><div class="form-text" style="font-size:0.7rem;">${esc(s.deskripsi)}</div></div>`).join('');
+        document.getElementById('settingsMajorsBody').innerHTML = majors.map((m) => `<tr><td class="fw-bold">${esc(m.kode_jurusan)}</td><td>${esc(m.nama_jurusan)}</td><td><input type="number" class="form-control form-control-sm" style="width:90px;" id="q_${esc(m.kode_jurusan)}" value="${m.kuota_total}" /></td><td>${m.terisi}</td><td><input type="checkbox" class="form-check-input" id="qa_${esc(m.kode_jurusan)}" ${m.status_aktif ? 'checked' : ''} /></td><td><button class="btn btn-sm btn-navy" onclick="saveMajorRow('${esc(m.kode_jurusan)}','${esc(m.nama_jurusan)}','${esc(m.keterangan || '')}')">Simpan</button></td></tr>`).join('');
+        document.getElementById('settingsAnnList').innerHTML = announcements.map((a) => `<div class="border-bottom py-2 d-flex justify-content-between align-items-start gap-2"><div><span class="badge bg-navy me-1">${esc(a.kategori)}</span><strong>${esc(a.judul)}</strong><div class="small text-muted">${esc(a.isi)}</div></div><button class="btn btn-sm btn-outline-danger" onclick="removeAnn('${esc(a.id_pengumuman)}')"><i class="bi bi-trash"></i></button></div>`).join('') || '<div class="small text-muted">Belum ada pengumuman.</div>';
+        await loadTutorialImageDisplay();
+      } catch (err) { showToast('error', 'Gagal Memuat Pengaturan', err.message); } finally { setLoading(false); }
+    }
+
+    async function handleUploadTutorialImage() {
+      const input = document.getElementById('tutorialFileInput');
+      const file = input.files && input.files[0];
+      if (!file) { showToast('warning', 'Pilih Gambar', 'Pilih file JPG, PNG, atau WEBP terlebih dahulu.'); return; }
+      if (file.size > 5 * 1024 * 1024) { showToast('warning', 'File Terlalu Besar', 'Ukuran gambar tutorial maksimal 5 MB.'); return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        setLoading(true, 'Mengunggah gambar tutorial...');
+        try {
+          const res = await callGas('uploadTutorialImage', STATE.session.token, { file_name: file.name, base64_data: reader.result });
+          if (!res.ok) throw new Error(res.message);
+          input.value = '';
+          STATE.tutorialSrc = res.data.data_uri || reader.result;
+          document.getElementById('homeTutorialImg').src = STATE.tutorialSrc;
+          document.getElementById('homeTutorialSection').classList.remove('d-none');
+          document.getElementById('adminTutorialPreviewImg').src = STATE.tutorialSrc;
+          document.getElementById('adminTutorialPreviewWrap').classList.remove('d-none');
+          document.getElementById('adminTutorialStatus').textContent = 'Gambar tutorial aktif';
+          showToast('success', 'Berhasil', res.message);
+          loadAdminSettings();
+        } catch (err) { showToast('error', 'Gagal Unggah', err.message); } finally { setLoading(false); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleSaveSettings() {
+      const updates = {};
+      document.querySelectorAll('.js-setting-input').forEach((el) => { updates[el.dataset.key] = el.value.trim(); });
+      setLoading(true, 'Menyimpan pengaturan...');
+      try {
+        const res = await callGas('saveSettings', STATE.session.token, updates);
+        if (!res.ok) throw new Error(res.message);
+        showToast('success', 'Tersimpan', res.message);
+        loadPublicBootstrap();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function saveMajorRow(kode, nama, ket) {
+      setLoading(true, 'Menyimpan kuota...');
+      try {
+        const res = await callGas('saveMajorQuota', STATE.session.token, { kode_jurusan: kode, nama_jurusan: nama, kuota_total: Number(document.getElementById('q_' + kode).value || 0), status_aktif: document.getElementById('qa_' + kode).checked, keterangan: ket });
+        if (!res.ok) throw new Error(res.message);
+        showToast('success', 'Berhasil', res.message);
+        loadPublicBootstrap();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    function clearAnnForm() { document.getElementById('ann_id').value = ''; document.getElementById('ann_judul').value = ''; document.getElementById('ann_isi').value = ''; }
+
+    async function handleSaveAnnouncement() {
+      setLoading(true, 'Menyimpan pengumuman...');
+      try {
+        const res = await callGas('saveAnnouncement', STATE.session.token, { id_pengumuman: document.getElementById('ann_id').value, judul: document.getElementById('ann_judul').value.trim(), kategori: document.getElementById('ann_kategori').value, isi: document.getElementById('ann_isi').value.trim(), is_published: document.getElementById('ann_publish').checked });
+        if (!res.ok) throw new Error(res.message);
+        clearAnnForm(); showToast('success', 'Tersimpan', res.message); loadAdminSettings(); loadPublicBootstrap();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function removeAnn(id) {
+      const c = await Swal.fire({ icon: 'warning', title: 'Hapus pengumuman ini?', showCancelButton: true, confirmButtonColor: '#DC2626' });
+      if (!c.isConfirmed) return;
+      setLoading(true, 'Menghapus...');
+      try {
+        const res = await callGas('deleteAnnouncement', STATE.session.token, id);
+        if (!res.ok) throw new Error(res.message);
+        loadAdminSettings(); loadPublicBootstrap();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function loadUsers() {
+      setLoading(true, 'Memuat daftar petugas...');
+      try {
+        const res = await callGas('getUsersList', STATE.session.token);
+        if (!res.ok) throw new Error(res.message);
+        document.getElementById('usersTableBody').innerHTML = res.data.map((u) => `<tr><td class="fw-bold">${esc(u.username)}</td><td>${esc(u.nama_lengkap)}</td><td><span class="badge bg-navy">${esc(u.role)}</span></td><td>${esc(u.email)}</td><td><span class="badge ${u.status_aktif ? 'bg-success' : 'bg-secondary'}">${u.status_aktif ? 'Aktif' : 'Nonaktif'}</span></td><td>${esc(u.last_login || '-')}</td><td class="text-end"><button class="btn btn-sm btn-outline-primary" onclick='openUserModal(${JSON.stringify(u)})'>Edit</button></td></tr>`).join('');
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    function openUserModal(user = null) {
+      document.getElementById('userModalTitle').textContent = user ? 'Edit Akun Petugas' : 'Tambah Akun Petugas';
+      document.getElementById('usr_id').value = user ? user.id_user : '';
+      document.getElementById('usr_username').value = user ? user.username : '';
+      document.getElementById('usr_nama').value = user ? user.nama_lengkap : '';
+      document.getElementById('usr_role').value = user ? user.role : 'VERIFIKATOR';
+      document.getElementById('usr_email').value = user ? user.email : '';
+      document.getElementById('usr_password').value = '';
+      document.getElementById('usr_aktif').checked = user ? user.status_aktif : true;
+      new bootstrap.Modal(document.getElementById('userModal')).show();
+    }
+
+    async function handleSaveUser() {
+      setLoading(true, 'Menyimpan akun...');
+      try {
+        const res = await callGas('saveUserAccount', STATE.session.token, { id_user: document.getElementById('usr_id').value, username: document.getElementById('usr_username').value.trim(), nama_lengkap: document.getElementById('usr_nama').value.trim(), role: document.getElementById('usr_role').value, email: document.getElementById('usr_email').value.trim(), password: document.getElementById('usr_password').value, status_aktif: document.getElementById('usr_aktif').checked });
+        if (!res.ok) throw new Error(res.message);
+        bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+        showToast('success', 'Berhasil', res.message); loadUsers();
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function loadLogs() {
+      setLoading(true, 'Memuat log aktivitas...');
+      try {
+        const res = await callGas('getActivityLogs', STATE.session.token, 120);
+        if (!res.ok) throw new Error(res.message);
+        document.getElementById('logsTableBody').innerHTML = res.data.map((l) => `<tr><td class="text-nowrap">${esc(l.waktu)}</td><td>${esc(l.aktor_id)}</td><td><span class="badge bg-light text-navy border">${esc(l.aktor_role)}</span></td><td class="fw-semibold">${esc(l.aksi)}</td><td>${esc(l.target_id)}</td><td>${esc(l.detail)}</td></tr>`).join('');
+      } catch (err) { showToast('error', 'Gagal', err.message); } finally { setLoading(false); }
+    }
+
+    async function handleSubmitPsg(e) {
+      e.preventDefault();
+      const payload = {
+        nik_siswa: document.getElementById('psg_nik_siswa').value.replace(/\D/g, ''),
+        nik_ortu_wali: document.getElementById('psg_nik_ortu_wali').value.replace(/\D/g, ''),
+        no_akta_kelahiran: document.getElementById('psg_no_akta_kelahiran').value.trim(),
+        npwp: document.getElementById('psg_npwp').value.trim(),
+        nisn: document.getElementById('psg_nisn').value.replace(/\D/g, '')
+      };
+      if (payload.nik_siswa.length !== 16) {
+        showToast('warning', 'Format NIK Siswa Salah', 'NIK Siswa harus tepat 16 digit angka.');
+        return;
+      }
+      if (payload.nik_ortu_wali.length !== 16) {
+        showToast('warning', 'Format Nomor ID KK Salah', 'Nomor ID Kartu Keluarga harus tepat 16 digit angka.');
+        return;
+      }
+      if (payload.nisn.length !== 10) {
+        showToast('warning', 'Format NISN Salah', 'NISN harus tepat 10 digit angka.');
+        return;
+      }
+      setLoading(true, 'Menyimpan data PSG...');
+      try {
+        const res = await callGas('savePsgData', payload);
+        if (!res.ok) throw new Error(res.message);
+        document.getElementById('psgForm').reset();
+        showToast('success', 'Data PSG Tersimpan', res.message);
+      } catch (err) {
+        showToast('error', 'Gagal Menyimpan Data PSG', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function downloadReport(reportType) {
+      setLoading(true, 'Menyiapkan laporan CSV...');
+      try {
+        const res = await callGas('exportReportCsv', STATE.session.token, reportType, {});
+        if (!res.ok) throw new Error(res.message);
+        const blob = new Blob(['\uFEFF' + res.data.csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = res.data.filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('success', 'Laporan Siap', `${res.data.total_rows} baris berhasil diunduh.`);
+      } catch (err) { showToast('error', 'Gagal Ekspor', err.message); } finally { setLoading(false); }
+    }
+
+    let TEST_STATE = { no: '', code: '', waktuMulai: '', totalSoal: 0, timerId: null, remainingSec: 0 };
+
+    async function startTestAndSurvey(no, code) {
+      setLoading(true, 'Memuat soal Tes Tulis & Survei Karakter...');
+      try {
+        const res = await callGas('getTestQuestions', no, code);
+        if (!res.ok) throw new Error(res.message);
+        const { pendaftar, durasi_menit, waktu_mulai, tes_tulis, survei_karakter, minat_bakat } = res.data;
+
+        TEST_STATE.no = no;
+        TEST_STATE.code = code;
+        TEST_STATE.waktuMulai = waktu_mulai;
+        TEST_STATE.totalSoal = (tes_tulis || []).length + (survei_karakter || []).length + (minat_bakat || []).length;
+
+        document.getElementById('tesPesertaInfo').textContent = `${pendaftar.no_pendaftaran || pendaftar.id_pendaftar} — ${pendaftar.nama_lengkap}`;
+        document.getElementById('tesSurveiForm').reset();
+
+        const renderList = (items, prefix) => (items || []).map((q, idx) => `
+          <div class="border rounded-3 p-3 mb-3 bg-light">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <div class="fw-semibold text-navy">${idx + 1}. ${esc(q.pertanyaan)}</div>
+              <span class="badge bg-secondary">${esc(q.kategori || prefix)}</span>
+            </div>
+            <div class="row g-2">
+              ${['A', 'B', 'C', 'D'].map((opt) => {
+                const text = q['opsi_' + opt.toLowerCase()];
+                if (!text) return '';
+                return `<div class="col-md-6">
+                  <label class="form-check border rounded p-2 bg-white w-100 h-100" style="cursor:pointer;">
+                    <input class="form-check-input me-2 js-test-ans" type="radio" name="q_${esc(q.id_soal)}" data-soal-id="${esc(q.id_soal)}" value="${opt}" onchange="updateTestProgress()" />
+                    <span class="small"><strong>${opt}.</strong> ${esc(text)}</span>
+                  </label>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`).join('');
+
+        document.getElementById('tesTulisContainer').innerHTML = renderList(tes_tulis, 'Tes') || '<div class="small text-muted">Belum ada soal tes tulis.</div>';
+        document.getElementById('surveiKarakterContainer').innerHTML = renderList(survei_karakter, 'Survei') || '<div class="small text-muted">Belum ada pernyataan survei karakter.</div>';
+        document.getElementById('wrapTesTulis').classList.toggle('d-none', !(tes_tulis || []).length);
+        document.getElementById('wrapSurveiKarakter').classList.toggle('d-none', !(survei_karakter || []).length);
+
+        const mbList = minat_bakat || [];
+        document.getElementById('minatBakatContainer').innerHTML = renderList(mbList, 'Minat Bakat') || '<div class="small text-muted">Belum ada soal minat bakat.</div>';
+        document.getElementById('wrapMinatBakat').classList.toggle('d-none', !mbList.length);
+
+        updateTestProgress();
+        startTestTimer(Number(durasi_menit || 60));
+        showPublicView('tes-survei');
+      } catch (err) {
+        showToast('error', 'Tidak Dapat Membuka Tes', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function updateTestProgress() {
+      const answered = document.querySelectorAll('.js-test-ans:checked').length;
+      const total = TEST_STATE.totalSoal || 0;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('tesProgressBar').style.width = pct + '%';
+      document.getElementById('tesProgressText').textContent = `${answered} dari ${total} soal terjawab (${pct}%)`;
+    }
+
+    function startTestTimer(minutes) {
+      if (TEST_STATE.timerId) clearInterval(TEST_STATE.timerId);
+      TEST_STATE.remainingSec = Math.max(60, Math.floor(minutes * 60));
+      const renderClock = () => {
+        const m = String(Math.floor(TEST_STATE.remainingSec / 60)).padStart(2, '0');
+        const s = String(TEST_STATE.remainingSec % 60).padStart(2, '0');
+        document.getElementById('tesTimerDisplay').textContent = `${m}:${s}`;
+      };
+      renderClock();
+      TEST_STATE.timerId = setInterval(() => {
+        TEST_STATE.remainingSec--;
+        renderClock();
+        if (TEST_STATE.remainingSec <= 0) {
+          clearInterval(TEST_STATE.timerId);
+          TEST_STATE.timerId = null;
+          submitTestPayload_(true);
+        }
+      }, 1000);
+    }
+
+    function handleSubmitTestAndSurvey(e) {
+      e.preventDefault();
+      const answered = document.querySelectorAll('.js-test-ans:checked').length;
+      if (answered < TEST_STATE.totalSoal) {
+        showToast('warning', 'Belum Lengkap', `Masih ada ${TEST_STATE.totalSoal - answered} soal yang belum dijawab.`);
+        return;
+      }
+      if (!confirm('Kirim jawaban Tes Tulis & Survei Karakter sekarang? Jawaban yang sudah dikirim tidak dapat diubah.')) return;
+      submitTestPayload_(false);
+    }
+
+    async function submitTestPayload_(isAutoSubmit) {
+      if (TEST_STATE.timerId) {
+        clearInterval(TEST_STATE.timerId);
+        TEST_STATE.timerId = null;
+      }
+      const jawaban = {};
+      document.querySelectorAll('.js-test-ans:checked').forEach((el) => {
+        jawaban[el.getAttribute('data-soal-id')] = el.value;
+      });
+      setLoading(true, isAutoSubmit ? 'Waktu habis, mengirim jawaban...' : 'Menyimpan jawaban tes & survei...');
+      try {
+        const res = await callGas('submitTestAndSurvey', TEST_STATE.no, TEST_STATE.code, {
+          waktu_mulai: TEST_STATE.waktuMulai,
+          jawaban: jawaban
+        });
+        if (!res.ok) throw new Error(res.message);
+        showToast('success', 'Berhasil', res.message);
+        showPublicView('status');
+        fetchAndRenderStatus(TEST_STATE.no, TEST_STATE.code);
+      } catch (err) {
+        showToast('error', 'Gagal Menyimpan Jawaban', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function loadAdminQuestions() {
+      setLoading(true, 'Memuat bank soal...');
+      try {
+        const res = await callGas('getAdminQuestions', STATE.session.token);
+        if (!res.ok) throw new Error(res.message);
+        const rows = res.data || [];
+        const body = document.getElementById('adminQuestionsBody');
+        body.innerHTML = !rows.length
+          ? '<tr><td colspan="7" class="text-center py-4 text-muted">Belum ada soal. Tambahkan manual atau import CSV.</td></tr>'
+          : rows.map((q) => {
+              const badgeJenis = q.jenis === 'SURVEI_KARAKTER'
+                ? '<span class="badge bg-info text-dark">Survei</span>'
+                : (q.jenis === 'MINAT_BAKAT'
+                    ? '<span class="badge bg-warning text-dark">Minat Bakat</span>'
+                    : '<span class="badge bg-navy">Tes Tulis</span>');
+              return `
+                <tr>
+                  <td class="fw-bold text-nowrap">${esc(q.id_soal)}</td>
+                  <td>${badgeJenis}</td>
+                  <td>${esc(q.kategori || '-')}</td>
+                  <td style="max-width:340px;"><div class="text-truncate" title="${esc(q.pertanyaan)}">${esc(q.pertanyaan)}</div></td>
+                  <td class="fw-semibold">${esc(q.kunci_jawaban || '-')}</td>
+                  <td><span class="badge ${q.status_aktif ? 'bg-success' : 'bg-secondary'}">${q.status_aktif ? 'Aktif' : 'Nonaktif'}</span></td>
+                  <td class="text-end text-nowrap">
+                    <button class="btn btn-sm btn-outline-primary me-1" onclick='editQuestion(${JSON.stringify(q).replace(/'/g, "&#39;")})'><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteQuestion('${esc(q.id_soal)}')"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>`;
+            }).join('');
+      } catch (err) {
+        showToast('error', 'Gagal Memuat Soal', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function clearQuestionForm() {
+      document.getElementById('soal_id').value = '';
+      document.getElementById('soal_jenis').value = 'TES_TULIS';
+      document.getElementById('soal_kategori').value = '';
+      document.getElementById('soal_kunci').value = '';
+      document.getElementById('soal_bobot').value = '1';
+      document.getElementById('soal_aktif').checked = true;
+      document.getElementById('soal_pertanyaan').value = '';
+      document.getElementById('soal_opsi_a').value = '';
+      document.getElementById('soal_opsi_b').value = '';
+      document.getElementById('soal_opsi_c').value = '';
+      document.getElementById('soal_opsi_d').value = '';
+    }
+
+    function editQuestion(q) {
+      document.getElementById('soal_id').value = q.id_soal || '';
+      document.getElementById('soal_jenis').value = q.jenis || 'TES_TULIS';
+      document.getElementById('soal_kategori').value = q.kategori || '';
+      document.getElementById('soal_kunci').value = q.kunci_jawaban || '';
+      document.getElementById('soal_bobot').value = q.bobot ?? 1;
+      document.getElementById('soal_aktif').checked = q.status_aktif !== false;
+      document.getElementById('soal_pertanyaan').value = q.pertanyaan || '';
+      document.getElementById('soal_opsi_a').value = q.opsi_a || '';
+      document.getElementById('soal_opsi_b').value = q.opsi_b || '';
+      document.getElementById('soal_opsi_c').value = q.opsi_c || '';
+      document.getElementById('soal_opsi_d').value = q.opsi_d || '';
+      document.getElementById('soal_pertanyaan').focus();
+    }
+
+    async function handleSaveQuestion() {
+      const payload = {
+        id_soal: document.getElementById('soal_id').value.trim(),
+        jenis: document.getElementById('soal_jenis').value,
+        kategori: document.getElementById('soal_kategori').value.trim() || 'Umum',
+        pertanyaan: document.getElementById('soal_pertanyaan').value.trim(),
+        opsi_a: document.getElementById('soal_opsi_a').value.trim(),
+        opsi_b: document.getElementById('soal_opsi_b').value.trim(),
+        opsi_c: document.getElementById('soal_opsi_c').value.trim(),
+        opsi_d: document.getElementById('soal_opsi_d').value.trim(),
+        kunci_jawaban: document.getElementById('soal_kunci').value,
+        bobot: Number(document.getElementById('soal_bobot').value || 1),
+        status_aktif: document.getElementById('soal_aktif').checked
+      };
+      if (!payload.pertanyaan) {
+        showToast('warning', 'Pertanyaan Kosong', 'Isi teks pertanyaan atau pernyataan terlebih dahulu.');
+        return;
+      }
+      setLoading(true, 'Menyimpan soal...');
+      try {
+        const res = await callGas('saveAdminQuestion', STATE.session.token, payload);
+        if (!res.ok) throw new Error(res.message);
+        clearQuestionForm();
+        showToast('success', 'Tersimpan', res.message);
+        loadAdminQuestions();
+      } catch (err) {
+        showToast('error', 'Gagal', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteQuestion(idSoal) {
+      const c = await Swal.fire({
+        icon: 'warning',
+        title: 'Hapus soal ' + idSoal + '?',
+        showCancelButton: true,
+        confirmButtonColor: '#DC2626',
+        confirmButtonText: 'Ya, Hapus'
+      });
+      if (!c.isConfirmed) return;
+      setLoading(true, 'Menghapus soal...');
+      try {
+        const res = await callGas('deleteAdminQuestion', STATE.session.token, idSoal);
+        if (!res.ok) throw new Error(res.message);
+        showToast('success', 'Terhapus', res.message);
+        loadAdminQuestions();
+      } catch (err) {
+        showToast('error', 'Gagal', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function downloadQuestionCsvTemplate() {
+      const header = 'jenis;kategori;pertanyaan;opsi_a;opsi_b;opsi_c;opsi_d;kunci_jawaban;bobot;status_aktif';
+      const sample1 = 'TES_TULIS;Matematika;Berapakah hasil dari 12 x 5?;50;55;60;65;C;1;TRUE';
+      const sample2 = 'SURVEI_KARAKTER;Disiplin;Saya selalu datang tepat waktu ke sekolah.;Sangat Tidak Setuju;Tidak Setuju;Setuju;Sangat Setuju;;1;TRUE';
+      const sample3 = 'MINAT_BAKAT;DKV;Saya senang menggambar atau mendesain poster digital.;Sangat Tidak Setuju;Tidak Setuju;Setuju;Sangat Setuju;;1;TRUE';
+      const blob = new Blob(['\uFEFF' + [header, sample1, sample2, sample3].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Template_Bank_Soal_SPMB.csv';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function handleImportQuestionCsv() {
+      const input = document.getElementById('questionCsvInput');
+      const file = input.files && input.files[0];
+      if (!file) {
+        showToast('warning', 'Pilih File CSV', 'Silakan pilih file CSV terlebih dahulu.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const text = String(reader.result || '').replace(/^\uFEFF/, '');
+          const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          if (lines.length < 2) throw new Error('File CSV minimal berisi header dan 1 baris soal.');
+          const delim = lines[0].includes(';') ? ';' : ',';
+          const headers = lines[0].split(delim).map(h => h.trim().toLowerCase());
+          const items = lines.slice(1).map((line) => {
+            const cols = line.split(delim);
+            const obj = {};
+            headers.forEach((h, i) => { obj[h] = (cols[i] || '').trim().replace(/^"|"$/g, ''); });
+            return obj;
+          }).filter(x => x.pertanyaan);
+
+          if (!items.length) throw new Error('Tidak ada baris soal yang valid.');
+          setLoading(true, 'Mengimpor ' + items.length + ' soal...');
+          const res = await callGas('importAdminQuestionsBulk', STATE.session.token, items);
+          if (!res.ok) throw new Error(res.message);
+          input.value = '';
+          showToast('success', 'Import Berhasil', res.message);
+          loadAdminQuestions();
+        } catch (err) {
+          showToast('error', 'Gagal Import CSV', err.message);
+        } finally {
+          setLoading(false);
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+  </script>
+</body>
+</html>
