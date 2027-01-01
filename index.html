@@ -2553,7 +2553,7 @@
       const sample1 = 'TES_TULIS;Matematika;Berapakah hasil dari 12 x 5?;50;55;60;65;C;1;TRUE';
       const sample2 = 'SURVEI_KARAKTER;Disiplin;Saya selalu datang tepat waktu ke sekolah.;Sangat Tidak Setuju;Tidak Setuju;Setuju;Sangat Setuju;;1;TRUE';
       const sample3 = 'MINAT_BAKAT;DKV;Saya senang menggambar atau mendesain poster digital.;Sangat Tidak Setuju;Tidak Setuju;Setuju;Sangat Setuju;;1;TRUE';
-      const blob = new Blob(['\uFEFF' + [header, sample1, sample2, sample3].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([['sep=;', header, sample1, sample2, sample3].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = 'Template_Bank_Soal_SPMB.csv';
