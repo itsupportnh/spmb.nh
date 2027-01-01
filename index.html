@@ -250,7 +250,7 @@
     </div>
   </div>
 
-  <!-- AREA PUBLIK -->
+ <!-- AREA PUBLIK -->
   <div id="publicShell">
     <nav class="navbar navbar-expand-lg navbar-dark public-navbar sticky-top">
       <div class="container">
@@ -269,6 +269,7 @@
             <li class="nav-item"><a class="nav-link active" id="nav-home" onclick="showPublicView('home')"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
             <li class="nav-item"><a class="nav-link" id="nav-form" onclick="startNewRegistration()"><i class="bi bi-pencil-square me-1"></i>Daftar Baru</a></li>
             <li class="nav-item"><a class="nav-link" id="nav-status" onclick="showPublicView('status')"><i class="bi bi-search me-1"></i>Cek Status</a></li>
+            <li class="nav-item"><a class="nav-link" id="nav-daftar-publik" onclick="showPublicView('daftar-publik')"><i class="bi bi-people me-1"></i>Daftar Pendaftar</a></li>
             <li class="nav-item"><a class="nav-link" id="nav-psg" onclick="showPublicView('psg')"><i class="bi bi-card-checklist me-1"></i>Form PSG</a></li>
             <li class="nav-item ms-lg-2">
               <button class="btn btn-orange btn-sm px-3 rounded-pill" onclick="showPublicView('login')">
@@ -280,6 +281,88 @@
       </div>
     </nav>
 
+    <!-- HALAMAN DAFTAR PENDAFTAR PUBLIK -->
+    <div id="view-daftar-publik" class="container py-4 d-none">
+      <div class="public-status-container" style="max-width: 960px; margin: 0 auto; font-family: sans-serif;">
+        <h2 style="margin-bottom: 6px;">Daftar Status Pendaftar SPMB</h2>
+        <p style="color: #555; font-size: 14px; margin-top: 0;">
+          Demi keamanan privasi, halaman ini hanya menampilkan nomor pendaftaran, nama, asal sekolah, jurusan, dan status verifikasi.
+        </p>
+
+        <!-- Ringkasan Angka -->
+        <div id="pub-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0;">
+          <div style="background:#f1f5f9; padding:12px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:#475569;">Total</div>
+            <strong id="sum-total" style="font-size:22px;">0</strong>
+          </div>
+          <div style="background:#e2e8f0; padding:12px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:#475569;">Draft</div>
+            <strong id="sum-draft" style="font-size:22px;">0</strong>
+          </div>
+          <div style="background:#dbeafe; padding:12px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:#1e40af;">Diajukan</div>
+            <strong id="sum-diajukan" style="font-size:22px;">0</strong>
+          </div>
+          <div style="background:#fef3c7; padding:12px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:#92400e;">Perlu Perbaikan</div>
+            <strong id="sum-revisi" style="font-size:22px;">0</strong>
+          </div>
+          <div style="background:#dcfce7; padding:12px; border-radius:8px; text-align:center;">
+            <div style="font-size:12px; color:#166534;">Valid / Diterima</div>
+            <strong id="sum-valid" style="font-size:22px;">0</strong>
+          </div>
+        </div>
+
+        <!-- Pencarian & Filter -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+          <input
+            type="text"
+            id="pub-search"
+            placeholder="Cari no. pendaftaran / nama / asal sekolah..."
+            oninput="renderPublicTable()"
+            style="flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px;"
+          />
+          <select
+            id="pub-filter-status"
+            onchange="renderPublicTable()"
+            style="padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px;"
+          >
+            <option value="">Semua Status</option>
+            <option value="DRAFT">Draft</option>
+            <option value="DIAJUKAN">Diajukan / Menunggu Verifikasi</option>
+            <option value="PERLU_PERBAIKAN">Perlu Perbaikan</option>
+            <option value="VALID">Valid / Diterima</option>
+          </select>
+          <button
+            type="button"
+            onclick="loadPublicApplicants()"
+            style="padding: 9px 14px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer;"
+          >
+            Muat Ulang
+          </button>
+        </div>
+
+        <!-- Tabel Data -->
+        <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+              <tr style="background: #f8fafc; text-align: left; border-bottom: 1px solid #e2e8f0;">
+                <th style="padding: 10px 12px;">No. Pendaftaran</th>
+                <th style="padding: 10px 12px;">Nama</th>
+                <th style="padding: 10px 12px;">Asal Sekolah</th>
+                <th style="padding: 10px 12px;">Jurusan</th>
+                <th style="padding: 10px 12px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="pub-table-body">
+              <tr>
+                <td colspan="5" style="padding: 20px; text-align: center; color: #64748b;">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
     <!-- VIEW: BERANDA -->
     <section id="view-home">
       <header class="hero-banner">
@@ -1444,17 +1527,20 @@
       document.getElementById('appFilterJurusan').innerHTML = filterOpts;
     }
 
-    function showPublicView(viewName) {
+   function showPublicView(viewName) {
       document.getElementById('publicShell').classList.remove('d-none');
       document.getElementById('adminShell').classList.add('d-none');
-      ['home', 'form', 'status', 'tes-survei', 'psg', 'login'].forEach((v) => {
-        document.getElementById('view-' + v).classList.toggle('d-none', v !== viewName);
+      ['home', 'form', 'status', 'tes-survei', 'daftar-publik', 'psg', 'login'].forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('d-none', v !== viewName);
         const nav = document.getElementById('nav-' + v);
         if (nav) nav.classList.toggle('active', v === viewName);
       });
+      if (viewName === 'daftar-publik') {
+        loadPublicApplicants();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+}
     function startNewRegistration() {
       if (STATE.publicData && STATE.publicData.settings.STATUS_PPDB !== 'BUKA') {
         showToast('warning', 'Pendaftaran Ditutup', 'Pendaftaran murid baru saat ini sedang tidak dibuka.');
