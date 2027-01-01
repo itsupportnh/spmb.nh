@@ -1811,7 +1811,6 @@
           <tr><th>Ukuran Seragam</th><td><strong>${esc(pendaftar.ukuran_seragam || '-')}</strong></td></tr>
           <tr><th>Alamat</th><td>${esc(pendaftar.alamat_lengkap)}</td></tr>
           <tr><th>No. HP / WhatsApp</th><td>${esc(pendaftar.no_hp)}</td></tr>
-          <tr><th>Asal Sekolah</th><td>${esc(sekolah_asal)}</td></tr>
           <tr><th>Orang Tua / Wali</th><td>${esc(nama_ortu)}</td></tr>
           <tr><th>Pilihan Program Keahlian</th><td>${(pilihan || []).map((p) => `Pilihan ${p.urutan}: ${esc(p.nama_jurusan)}`).join('<br/>')}</td></tr>
           <tr><th>Status Pendaftaran</th><td><strong>${esc(pendaftar.status_pendaftaran)}</strong></td></tr>
