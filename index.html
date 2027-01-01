@@ -576,11 +576,7 @@
                 <div class="col-md-3"><label class="form-label fw-semibold">Kebutuhan Khusus</label><input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" /></div>
               </div>
             </div>
-            <div class="col-md-3">
-                  <label class="form-label fw-semibold">Kebutuhan Khusus</label>
-                  <input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" />
-                </div>
-                <!-- TAMBAHKAN BLOK INI -->
+            <div class="col-md-3"><label class="form-label fw-semibold">Kebutuhan Khusus</label><input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" /></div>
                 <div class="col-md-4">
                   <label class="form-label fw-semibold">Ukuran Seragam <span class="text-danger">*</span></label>
                   <select class="form-select" id="f_ukuran_seragam" required>
@@ -593,6 +589,8 @@
                     <option value="XXXL">XXXL</option>
                   </select>
                 </div>
+              </div>
+            </div>
 
             <!-- STEP 5: DATA PSG -->
             <div class="form-step d-none" id="step-5">
@@ -1523,8 +1521,8 @@
           transportasi: document.getElementById('f_transportasi').value,
           prestasi: document.getElementById('f_prestasi').value.trim(),
           riwayat_bansos: document.getElementById('f_riwayat_bansos').value,
-          kebutuhan_khusus: document.getElementById('f_kebutuhan_khusus').value.trim()
-          ukuran_seragam: document.getElementById('f_ukuran_seragam').value,
+          kebutuhan_khusus: document.getElementById('f_kebutuhan_khusus').value.trim(),
+          ukuran_seragam: document.getElementById('f_ukuran_seragam').value
         },
         sekolah: {
           nama_sekolah: document.getElementById('f_nama_sekolah').value.trim(),
