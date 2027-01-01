@@ -576,6 +576,23 @@
                 <div class="col-md-3"><label class="form-label fw-semibold">Kebutuhan Khusus</label><input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" /></div>
               </div>
             </div>
+            <div class="col-md-3">
+                  <label class="form-label fw-semibold">Kebutuhan Khusus</label>
+                  <input type="text" class="form-control" id="f_kebutuhan_khusus" value="Tidak Ada" />
+                </div>
+                <!-- TAMBAHKAN BLOK INI -->
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Ukuran Seragam <span class="text-danger">*</span></label>
+                  <select class="form-select" id="f_ukuran_seragam" required>
+                    <option value="">-- Pilih Ukuran --</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                    <option value="XXXL">XXXL</option>
+                  </select>
+                </div>
 
             <!-- STEP 5: DATA PSG -->
             <div class="form-step d-none" id="step-5">
@@ -1453,6 +1470,13 @@
         if (nik && nik.length !== 16) { showToast('warning', 'Format NIK Salah', 'NIK harus terdiri dari tepat 16 digit angka.'); return; }
         if (nisn && nisn.length !== 10) { showToast('warning', 'Format NISN Salah', 'NISN harus terdiri dari tepat 10 digit angka.'); return; }
       }
+      if (delta > 0 && STATE.currentStep === 4) {
+        const ukuran = document.getElementById('f_ukuran_seragam').value;
+        if (!ukuran) {
+          showToast('warning', 'Ukuran Seragam Wajib Diisi', 'Silakan pilih ukuran seragam Anda (S / M / L / XL / XXL / XXXL).');
+          return;
+        }
+      }
       if (delta > 0 && STATE.currentStep === 5) {
         const psgNikSiswa = document.getElementById('f_psg_nik_siswa').value.replace(/\D/g, '');
         const psgNikOrtu = document.getElementById('f_psg_nik_ortu_wali').value.replace(/\D/g, '');
@@ -1500,6 +1524,7 @@
           prestasi: document.getElementById('f_prestasi').value.trim(),
           riwayat_bansos: document.getElementById('f_riwayat_bansos').value,
           kebutuhan_khusus: document.getElementById('f_kebutuhan_khusus').value.trim()
+          ukuran_seragam: document.getElementById('f_ukuran_seragam').value
         },
         sekolah: {
           nama_sekolah: document.getElementById('f_nama_sekolah').value.trim(),
@@ -1784,6 +1809,8 @@
           <tr><th width="32%">Nama Lengkap</th><td>${esc(pendaftar.nama_lengkap)}</td></tr>
           <tr><th>NIK / NISN</th><td>${esc(pendaftar.nik)} / ${esc(pendaftar.nisn)}</td></tr>
           <tr><th>Jenis Kelamin / TTL</th><td>${esc(pendaftar.jenis_kelamin)} &bull; ${esc(pendaftar.tempat_lahir)}, ${esc(pendaftar.tanggal_lahir)}</td></tr>
+          <tr><th>Asal Sekolah</th><td>${esc(sekolah_asal)}</td></tr>
+          <tr><th>Ukuran Seragam</th><td><strong>${esc(pendaftar.ukuran_seragam || '-')}</strong></td></tr>
           <tr><th>Alamat</th><td>${esc(pendaftar.alamat_lengkap)}</td></tr>
           <tr><th>No. HP / WhatsApp</th><td>${esc(pendaftar.no_hp)}</td></tr>
           <tr><th>Asal Sekolah</th><td>${esc(sekolah_asal)}</td></tr>
@@ -1971,6 +1998,7 @@
               <div class="col-md-4"><strong>Nama Ayah:</strong> ${esc(ortu.nama_ayah || '-')}</div><div class="col-md-4"><strong>Nama Ibu:</strong> ${esc(ortu.nama_ibu || '-')}</div><div class="col-md-4"><strong>Pilihan Jurusan:</strong> ${(pilihan || []).map((c) => c.kode_jurusan).join(' / ') || '-'}</div>
               <div class="col-md-4"><strong>Daftar Sekolah Lain:</strong> ${esc(pendaftar.daftar_sekolah_lain || 'Tidak')}${pendaftar.daftar_sekolah_lain === 'Ya' && pendaftar.nama_sekolah_lain ? ' (' + esc(pendaftar.nama_sekolah_lain) + ')' : ''}</div>
               <div class="col-md-4"><strong>KK Domisili Banten:</strong> ${esc(pendaftar.kk_banten || '-')}</div>
+              <div class="col-md-4"><strong>Ukuran Seragam:</strong> ${esc(pendaftar.ukuran_seragam || '-')}</div>
             </div>
             <div class="row g-2 bg-light p-2 rounded border">
               <div class="col-md-3"><label class="form-label small fw-semibold mb-1">Cek Identitas</label><select class="form-select form-select-sm" id="chkIdentitas" ${canVerify ? '' : 'disabled'}><option value="Sesuai">Sesuai</option><option value="Perlu Perbaikan">Perlu Perbaikan</option></select></div>
