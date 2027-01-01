@@ -2598,12 +2598,130 @@
       };
       reader.readAsText(file, 'UTF-8');
     }
-    // <--- TEMPELKAN KODE MASTER SEKOLAH DI SINI --->
+    // =========================================================================
+    // MASTER SEKOLAH (DROPDOWN + TULIS MANUAL + ADMIN CRUD)
+    // =========================================================================
     function populateMasterSekolahSelect() {
-      ...
+      const sel = document.getElementById('f_nama_sekolah_sel');
+      if (!sel || !STATE.publicData) return;
+      const list = STATE.publicData.masterSekolah || [];
+      sel.innerHTML =
+        '<option value="">-- Pilih Asal Sekolah --</option>' +
+        list.map((s) => `<option value="${esc(s.nama_sekolah)}">${esc(s.nama_sekolah)} (${esc(s.status_sekolah || 'Negeri')})</option>`).join('') +
+        '<option value="__LAINNYA__">-- Sekolah tidak ada di daftar (Tulis Manual) --</option>';
     }
+
     function handleSekolahSelectChange() {
-      ...
+      const sel = document.getElementById('f_nama_sekolah_sel');
+      const input = document.getElementById('f_nama_sekolah');
+      const val = sel.value;
+
+      if (val === '__LAINNYA__') {
+        input.classList.remove('d-none');
+        input.value = '';
+        input.focus();
+      } else {
+        input.classList.add('d-none');
+        input.value = val;
+        const found = ((STATE.publicData && STATE.publicData.masterSekolah) || []).find((s) => s.nama_sekolah === val);
+        if (found) {
+          document.getElementById('f_npsn').value = found.npsn || '';
+          document.getElementById('f_status_sekolah').value = found.status_sekolah || 'Negeri';
+          document.getElementById('f_alamat_sekolah').value = found.alamat_sekolah || '';
+        }
+      }
+    }
+
+    async function loadAdminMasterSekolah() {
+      setLoading(true, 'Memuat daftar sekolah...');
+      try {
+        const res = await callGas('getAdminMasterSekolah', STATE.session.token);
+        if (!res.ok) throw new Error(res.message);
+        const rows = res.data || [];
+        const body = document.getElementById('adminMasterSekolahBody');
+        body.innerHTML = !rows.length
+          ? '<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data sekolah.</td></tr>'
+          : rows.map((s) => `
+              <tr>
+                <td class="fw-semibold">${esc(s.nama_sekolah)}</td>
+                <td>${esc(s.npsn || '-')}</td>
+                <td>${esc(s.status_sekolah || '-')}</td>
+                <td>${esc(s.alamat_sekolah || '-')}</td>
+                <td><span class="badge ${String(s.aktif).toUpperCase() !== 'FALSE' ? 'bg-success' : 'bg-secondary'}">${String(s.aktif).toUpperCase() !== 'FALSE' ? 'Aktif' : 'Nonaktif'}</span></td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-primary me-1" onclick='editMasterSekolah(${JSON.stringify(s).replace(/'/g, "&#39;")})'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteMasterSekolah('${esc(s.id_sekolah)}')"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>`).join('');
+      } catch (err) {
+        showToast('error', 'Gagal Memuat Sekolah', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function clearMasterSekolahForm() {
+      document.getElementById('ms_id').value = '';
+      document.getElementById('ms_nama').value = '';
+      document.getElementById('ms_npsn').value = '';
+      document.getElementById('ms_status').value = 'Negeri';
+      document.getElementById('ms_alamat').value = '';
+      document.getElementById('ms_aktif').checked = true;
+    }
+
+    function editMasterSekolah(s) {
+      document.getElementById('ms_id').value = s.id_sekolah || '';
+      document.getElementById('ms_nama').value = s.nama_sekolah || '';
+      document.getElementById('ms_npsn').value = s.npsn || '';
+      document.getElementById('ms_status').value = s.status_sekolah || 'Negeri';
+      document.getElementById('ms_alamat').value = s.alamat_sekolah || '';
+      document.getElementById('ms_aktif').checked = String(s.aktif).toUpperCase() !== 'FALSE';
+      document.getElementById('ms_nama').focus();
+    }
+
+    async function handleSaveMasterSekolah() {
+      const payload = {
+        id_sekolah: document.getElementById('ms_id').value.trim(),
+        nama_sekolah: document.getElementById('ms_nama').value.trim(),
+        npsn: document.getElementById('ms_npsn').value.trim(),
+        status_sekolah: document.getElementById('ms_status').value,
+        alamat_sekolah: document.getElementById('ms_alamat').value.trim(),
+        aktif: document.getElementById('ms_aktif').checked
+      };
+      if (!payload.nama_sekolah) {
+        showToast('warning', 'Nama Kosong', 'Isi nama sekolah terlebih dahulu.');
+        return;
+      }
+      setLoading(true, 'Menyimpan data sekolah...');
+      try {
+        const res = await callGas('saveAdminMasterSekolah', STATE.session.token, payload);
+        if (!res.ok) throw new Error(res.message);
+        clearMasterSekolahForm();
+        showToast('success', 'Tersimpan', res.message);
+        await loadAdminMasterSekolah();
+        await loadPublicBootstrap();
+      } catch (err) {
+        showToast('error', 'Gagal', err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteMasterSekolah(id) {
+      const c = await Swal.fire({ icon: 'warning', title: 'Hapus sekolah ini?', showCancelButton: true, confirmButtonColor: '#DC2626', confirmButtonText: 'Ya, Hapus' });
+      if (!c.isConfirmed) return;
+      setLoading(true, 'Menghapus...');
+      try {
+        const res = await callGas('deleteAdminMasterSekolah', STATE.session.token, id);
+        if (!res.ok) throw new Error(res.message);
+        showToast('success', 'Terhapus', res.message);
+        await loadAdminMasterSekolah();
+        await loadPublicBootstrap();
+      } catch (err) {
+        showToast('error', 'Gagal', err.message);
+      } finally {
+        setLoading(false);
+      }
     }
   </script>
 </body>
