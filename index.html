@@ -2811,34 +2811,33 @@
     }
     let publicApplicantsData = [];
 
-  function loadPublicApplicants() {
+  async function loadPublicApplicants() {
     const tbody = document.getElementById('pub-table-body');
     if (!tbody) return;
     tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#64748b;">Memuat data...</td></tr>';
 
-    google.script.run
-      .withSuccessHandler(function (res) {
-        if (!res || !res.ok) {
-          const msg = (res && res.message) ? res.message : 'Respons kosong dari server.';
-          tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#dc2626;">Gagal memuat data: ' + escapeHtml_(msg) + '</td></tr>';
-          return;
-        }
-        publicApplicantsData = res.data || [];
+    try {
+      const res = await callGas('getPublicApplicantsList');
+      if (!res || !res.ok) {
+        const msg = (res && res.message) ? res.message : 'Respons kosong dari server.';
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#dc2626;">Gagal memuat data: ' + escapeHtml_(msg) + '</td></tr>';
+        return;
+      }
 
-        const s = res.summary || {};
-        document.getElementById('sum-total').textContent = s.total || 0;
-        document.getElementById('sum-draft').textContent = s.draft || 0;
-        document.getElementById('sum-diajukan').textContent = s.diajukan || 0;
-        document.getElementById('sum-revisi').textContent = s.revisi || 0;
-        document.getElementById('sum-valid').textContent = s.valid || 0;
+      publicApplicantsData = res.data || [];
 
-        renderPublicTable();
-      })
-      .withFailureHandler(function (err) {
-        const msg = (err && err.message) ? err.message : String(err);
-        tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#dc2626;">Error server: ' + escapeHtml_(msg) + '</td></tr>';
-      })
-      .getPublicApplicantsList();
+      const s = res.summary || {};
+      document.getElementById('sum-total').textContent = s.total || 0;
+      document.getElementById('sum-draft').textContent = s.draft || 0;
+      document.getElementById('sum-diajukan').textContent = s.diajukan || 0;
+      document.getElementById('sum-revisi').textContent = s.revisi || 0;
+      document.getElementById('sum-valid').textContent = s.valid || 0;
+
+      renderPublicTable();
+    } catch (err) {
+      const msg = (err && err.message) ? err.message : String(err);
+      tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#dc2626;">Error server: ' + escapeHtml_(msg) + '</td></tr>';
+    }
   }
 
   function getStatusBadge_(status) {
