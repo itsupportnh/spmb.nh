@@ -523,7 +523,14 @@
             <div class="form-step d-none" id="step-2">
               <h5 class="fw-bold text-navy border-bottom pb-2 mb-3">2. Data Asal Sekolah</h5>
               <div class="row g-3">
-                <div class="col-md-6"><label class="form-label fw-semibold">Nama SMP / MTs <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_sekolah" placeholder="Contoh: SMPN 1 Baros" /></div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Nama SMP / MTs <span class="text-danger">*</span></label>
+                  <select class="form-select" id="f_nama_sekolah_sel" onchange="handleSekolahSelectChange()">
+                    <option value="">-- Pilih Asal Sekolah --</option>
+                    <option value="__LAINNYA__">-- Sekolah tidak ada di daftar (Tulis Manual) --</option>
+                  </select>
+                  <input type="text" class="form-control mt-2 d-none" id="f_nama_sekolah" placeholder="Ketik nama SMP / MTs Anda..." />
+                </div>
                 <div class="col-md-3"><label class="form-label fw-semibold">NPSN (8 Digit)</label><input type="text" class="form-control" id="f_npsn" maxlength="8" inputmode="numeric" /></div>
                 <div class="col-md-3"><label class="form-label fw-semibold">Status Sekolah</label><select class="form-select" id="f_status_sekolah"><option value="Negeri">Negeri</option><option value="Swasta">Swasta</option></select></div>
                 <div class="col-md-12"><label class="form-label fw-semibold">Alamat Sekolah Asal</label><input type="text" class="form-control" id="f_alamat_sekolah" /></div>
@@ -1330,6 +1337,7 @@
         STATE.publicData = res.data;
         renderPublicHome();
         populateMajorSelects();
+        populateMasterSekolahSelect();
         renderDocUploadCards();
         await loadTutorialImageDisplay();
       } catch (err) {
@@ -1337,7 +1345,6 @@
         document.getElementById('heroStatusBadge').textContent = 'Gagal memuat konfigurasi';
       }
     }
-
     async function loadTutorialImageDisplay() {
       const settings = (STATE.publicData && STATE.publicData.settings) || {};
       const section = document.getElementById('homeTutorialSection');
@@ -2590,6 +2597,13 @@
         }
       };
       reader.readAsText(file, 'UTF-8');
+    }
+    // <--- TEMPELKAN KODE MASTER SEKOLAH DI SINI --->
+    function populateMasterSekolahSelect() {
+      ...
+    }
+    function handleSekolahSelectChange() {
+      ...
     }
   </script>
 </body>
