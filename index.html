@@ -1762,21 +1762,31 @@
       const docsConfig = STATE.publicData.dokumenConfig || [];
       grid.innerHTML = docsConfig.map((d) => {
         const up = STATE.draft.dokumen[d.kode];
+        const isMenyusul = up && up.status_verifikasi === 'MENYUSUL';
         const isInvalid = up && (up.status_verifikasi === 'Tidak Valid' || up.status_verifikasi === 'Perlu Upload Ulang');
         const cardCls = up ? (isInvalid ? 'invalid' : 'uploaded') : '';
+        const badgeCls = up ? (isInvalid ? 'bg-danger' : (isMenyusul ? 'bg-warning text-dark' : 'bg-success')) : 'bg-secondary';
+
         return `<div class="col-md-6"><div class="doc-card ${cardCls}" id="docCard-${d.kode}">
           <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div><div class="fw-bold text-navy small">${esc(d.label)}</div><span class="badge ${d.wajib ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary'}" style="font-size:0.65rem;">${d.wajib ? 'WAJIB' : 'OPSIONAL'}</span></div>
-            <span class="badge ${up ? (isInvalid ? 'bg-danger' : 'bg-success') : 'bg-secondary'}" style="font-size:0.68rem;">${up ? esc(up.status_verifikasi) : 'Belum Upload'}</span>
+            <span class="badge ${badgeCls}" style="font-size:0.68rem;">${up ? esc(up.status_verifikasi) : 'Belum Upload'}</span>
           </div>
-          ${up ? `<div class="d-flex align-items-center gap-2 mb-2">${up.thumb ? `<img src="${up.thumb}" class="doc-thumb" alt="preview" />` : '<div class="doc-thumb d-flex align-items-center justify-content-center bg-white"><i class="bi bi-file-earmark-pdf text-danger fs-4"></i></div>'}
-            <div class="small lh-sm overflow-hidden"><div class="fw-semibold text-truncate">${esc(up.nama_file_asli)}</div><div class="text-muted">${up.ukuran_kb} KB</div>${up.catatan_dokumen ? `<div class="text-danger fw-semibold">${esc(up.catatan_dokumen)}</div>` : ''}</div></div>` : ''}
-          <div><input type="file" class="form-control form-control-sm" id="fileInput-${d.kode}" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload('${d.kode}', this)" /></div>
+          ${up ? `<div class="d-flex align-items-center gap-2 mb-2">${up.thumb ? `<img src="${up.thumb}" class="doc-thumb" alt="preview" />` : `<div class="doc-thumb d-flex align-items-center justify-content-center bg-white"><i class="bi ${isMenyusul ? 'bi-clock-history text-warning' : 'bi-file-earmark-pdf text-danger'} fs-4"></i></div>`}
+            <div class="small lh-sm overflow-hidden"><div class="fw-semibold text-truncate">${esc(up.nama_file_asli)}</div><div class="text-muted">${isMenyusul ? 'Dokumen menyusul' : `${up.ukuran_kb} KB`}</div>${up.catatan_dokumen ? `<div class="${isMenyusul ? 'text-warning-emphasis' : 'text-danger'} fw-semibold">${esc(up.catatan_dokumen)}</div>` : ''}</div></div>` : ''}
+          <div><input type="file" class="form-control form-control-sm" id="fileInput-${d.kode}" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload('${d.kode}', this)" ${isMenyusul ? 'disabled' : ''} /></div>
+          ${d.kode === 'AKTA' ? `
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="chk_akta_belum_ada" ${isMenyusul ? 'checked' : ''} onchange="handleToggleAktaBelumAda(this.checked)" />
+              <label class="form-check-label small text-muted" for="chk_akta_belum_ada">
+                Akta kelahiran <strong>belum ada</strong> (akan menyusul)
+              </label>
+            </div>
+          ` : ''}
         </div></div>`;
       }).join('');
     }
-
-    async function handleFileUpload(kodeDokumen, inputEl) {
+   async function handleFileUpload(kodeDokumen, inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
       const maxMb = Number((STATE.publicData && STATE.publicData.settings.MAX_UKURAN_FILE_MB) || 2);
@@ -1802,6 +1812,50 @@
         } finally { setLoading(false); }
       };
       reader.readAsDataURL(file);
+    }
+
+    async function handleToggleAktaBelumAda(isChecked) {
+      if (!STATE.draft.id_pendaftar || !STATE.draft.kode_akses) {
+        const saved = await handleSaveDraft(false);
+        if (!saved) {
+          const chk = document.getElementById('chk_akta_belum_ada');
+          if (chk) chk.checked = !isChecked;
+          return;
+        }
+      }
+      setLoading(true, isChecked ? 'Menandai Akta belum ada...' : 'Menghapus penanda...');
+      try {
+        const res = await callGas(
+          'markAktaNotAvailable',
+          STATE.draft.id_pendaftar,
+          STATE.draft.kode_akses,
+          isChecked
+        );
+        if (!res.ok) throw new Error(res.message);
+
+        if (isChecked) {
+          STATE.draft.dokumen['AKTA'] = {
+            jenis_dokumen: 'AKTA',
+            nama_file_asli: 'BELUM ADA (MENYUSUL)',
+            status_verifikasi: 'MENYUSUL',
+            ukuran_kb: 0
+          };
+        } else {
+          delete STATE.draft.dokumen['AKTA'];
+        }
+
+        renderDocUploadCards();
+        if (res.data && res.data.readiness) {
+          updateReadinessUI(res.data.readiness);
+        }
+        Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2200 });
+      } catch (err) {
+        const chk = document.getElementById('chk_akta_belum_ada');
+        if (chk) chk.checked = !isChecked;
+        showToast('error', 'Gagal Memperbarui', err.message);
+      } finally {
+        setLoading(false);
+      }
     }
 
     function updateReadinessUI(readiness) {
