@@ -1693,7 +1693,45 @@
       setLoading(true, 'Menyimpan draft...');
       try {
         const res = await callGas('saveDraftRegistration', payload);
-        if (!res.ok) throw new Error(res.message);
+        if (!res.ok) {
+          if (res.code === 'DUPLICATE_APPLICANT' && res.duplicateData) {
+            const d = res.duplicateData;
+            setLoading(false);
+            Swal.fire({
+              icon: 'warning',
+              title: 'Data Sudah Terdaftar',
+              html: `
+                <div class="text-start small">
+                  <p class="mb-2">${esc(res.message)}</p>
+                  <div class="bg-light border rounded p-3 mb-3">
+                    <div><strong>No. Pendaftaran / ID Draft:</strong> <span class="text-navy fw-bold">${esc(d.no_pendaftaran)}</span></div>
+                    <div><strong>Kode Akses:</strong> <span class="text-orange fw-bold">${esc(d.kode_akses)}</span></div>
+                  </div>
+                  <p class="mb-0 text-muted">Pilih <strong>Lanjutkan Form</strong> untuk langsung membuka kembali isian sebelumnya, atau <strong>Cek Status</strong> untuk melihat progres verifikasi.</p>
+                </div>
+              `,
+              showDenyButton: true,
+              showCancelButton: true,
+              confirmButtonColor: '#F77F00',
+              denyButtonColor: '#0B2E59',
+              cancelButtonColor: '#64748B',
+              confirmButtonText: '<i class="bi bi-pencil-square me-1"></i>Lanjutkan Form',
+              denyButtonText: '<i class="bi bi-search me-1"></i>Cek Status',
+              cancelButtonText: 'Tutup'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                openDraftForEdit(d.no_pendaftaran, d.kode_akses);
+              } else if (result.isDenied) {
+                document.getElementById('chk_no').value = d.no_pendaftaran;
+                document.getElementById('chk_code').value = d.kode_akses;
+                showPublicView('status');
+                fetchAndRenderStatus(d.no_pendaftaran, d.kode_akses);
+              }
+            });
+            return false;
+          }
+          throw new Error(res.message);
+        }
         STATE.draft.id_pendaftar = res.data.id_pendaftar;
         STATE.draft.no_pendaftaran = res.data.no_pendaftaran || STATE.draft.no_pendaftaran;
         STATE.draft.kode_akses = res.data.kode_akses;
