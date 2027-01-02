@@ -583,7 +583,7 @@
               </div>
 
               <div class="row g-3">
-                <div class="col-md-6"><label class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_lengkap" placeholder="Sesuai Akta / Ijazah" required /></div>
+                <div class="col-md-6"><label class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nama_lengkap" placeholder="Sesuai Akta / Ijazah" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase();" required /></div>
                 <div class="col-md-3"><label class="form-label fw-semibold">NIK (16 Digit) <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nik" maxlength="16" inputmode="numeric" placeholder="3604xxxxxxxxxxxx" /></div>
                 <div class="col-md-3"><label class="form-label fw-semibold">NISN (10 Digit) <span class="text-danger">*</span></label><input type="text" class="form-control" id="f_nisn" maxlength="10" inputmode="numeric" placeholder="00xxxxxxxx" /></div>
                 <div class="col-md-4"><label class="form-label fw-semibold">Jenis Kelamin <span class="text-danger">*</span></label><select class="form-select" id="f_jenis_kelamin"><option value="">-- Pilih --</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
